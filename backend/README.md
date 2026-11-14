@@ -18,8 +18,8 @@ cp .env.baseline .env        # hoặc .env.hardened, xem mục "Hai bộ cấu h
 npm run migrate && npm run seed && npm start
 ```
 
-Tài khoản seed (mật khẩu = `SEED_PASSWORD` trong file .env): `admin@itdesk.test`,
-`agent1..3@itdesk.test` (agent1, agent2 thuộc IT; agent3 thuộc Kế toán), `nv1..5@itdesk.test` (nhân viên).
+Tài khoản seed (mật khẩu = `SEED_PASSWORD` trong file .env): `admin@itdesk.local`,
+`agent1..3@itdesk.local` (cả 3 thuộc IT), `employee1..10@itdesk.local` (nhân viên). Bảng đầy đủ ở [README gốc](../README.md).
 Nạp lại từ đầu: `npm run seed -- --reset`.
 
 ## Lệnh

@@ -9,3 +9,4 @@ docs
 **/uploads
 **/*.tsbuildinfo
 .git
+backup

@@ -22,7 +22,7 @@ const binary = (res, cb) => {
 beforeAll(async () => {
   await resetDb();
   [nv1, nv2, agent1] = await Promise.all(
-    ['nv1', 'nv2', 'agent1'].map((n) => loginAs(`${n}@itdesk.test`)),
+    ['employee1', 'employee2', 'agent1'].map((n) => loginAs(`${n}@itdesk.local`)),
   );
   ticket = (await newTicket(nv1)).body.data;
 });
@@ -99,7 +99,7 @@ describe('Tệp đính kèm', () => {
       [ticket.id],
     );
     expect(rows[0].n).toBe(1); // không có tệp bị từ chối nào được lưu
-    expect(fs.readdirSync(config.upload.dir)).toHaveLength(1); // và không để lại rác trên đĩa
+    expect(fs.readdirSync(config.upload.dir).filter((f) => !f.startsWith('seed-'))).toHaveLength(1); // và không để lại rác trên đĩa
   });
 
   it('ghi audit khi tải lên và tải về', async () => {

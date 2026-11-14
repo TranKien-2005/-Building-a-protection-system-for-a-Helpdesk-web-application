@@ -5,7 +5,7 @@ let admin, nv1, agent1;
 beforeAll(async () => {
   await resetDb();
   [admin, nv1, agent1] = await Promise.all(
-    ['admin', 'nv1', 'agent1'].map((n) => loginAs(`${n}@itdesk.test`)),
+    ['admin', 'employee1', 'agent1'].map((n) => loginAs(`${n}@itdesk.local`)),
   );
 });
 afterAll(closeDb);
@@ -68,7 +68,7 @@ describe('Quản lý người dùng', () => {
   });
 
   it('đổi vai trò được ghi audit; admin không tự hạ quyền; kiểm tra các lỗi', async () => {
-    const list = await call('get', '/admin/users?q=nv1', admin);
+    const list = await call('get', '/admin/users?q=employee1@', admin);
     const id = list.body.data[0].id;
     const res = await call('patch', `/admin/users/${id}`, admin, { role: 'agent' });
     expect(res.body.data.role).toBe('agent');

@@ -15,7 +15,7 @@ Cấu hình (xem `.env.example`):
 - `VITE_API_URL`: mặc định `/api`. Trong Docker, Nginx phục vụ `dist/` và proxy `/api` sang back-end nên không cần đổi.
 - `VITE_PROXY_TARGET`: chỉ cho `npm run dev`, địa chỉ back-end (mặc định `http://localhost:4000`).
 
-Tài khoản thử (mật khẩu = `SEED_PASSWORD` của back-end): `nv1@itdesk.test` (nhân viên), `agent1@itdesk.test` (kỹ thuật viên), `admin@itdesk.test` (quản trị).
+Tài khoản thử (mật khẩu = `SEED_PASSWORD` của back-end): `employee1@itdesk.local` (nhân viên), `agent1@itdesk.local` (kỹ thuật viên), `admin@itdesk.local` (quản trị).
 
 ## Cấu trúc
 

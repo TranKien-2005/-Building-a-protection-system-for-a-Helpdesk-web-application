@@ -10,17 +10,20 @@ const BAD = 'Sai-mat-khau-1';
 describe('Đăng nhập', () => {
   it('thành công trả token và thông tin người dùng, không lộ hash', async () => {
     const res = await call('post', '/auth/login', null, {
-      email: 'nv1@itdesk.test',
+      email: 'employee1@itdesk.local',
       password: PASSWORD,
     });
     expect(res.status).toBe(200);
     expect(res.body.data.token).toBeTruthy();
-    expect(res.body.data.user).toMatchObject({ email: 'nv1@itdesk.test', role: 'employee' });
+    expect(res.body.data.user).toMatchObject({ email: 'employee1@itdesk.local', role: 'employee' });
     expect(JSON.stringify(res.body)).not.toMatch(/password|hash/i);
   });
 
   it('sai mật khẩu và sai email cho cùng một thông báo', async () => {
-    const a = await call('post', '/auth/login', null, { email: 'nv2@itdesk.test', password: BAD });
+    const a = await call('post', '/auth/login', null, {
+      email: 'employee2@itdesk.local',
+      password: BAD,
+    });
     const b = await call('post', '/auth/login', null, {
       email: 'khong.co@itdesk.test',
       password: BAD,
@@ -39,22 +42,22 @@ describe('Đăng nhập', () => {
 
   it('khóa tài khoản sau N lần sai, admin mở khóa được', async () => {
     for (let i = 0; i < 3; i++) {
-      await call('post', '/auth/login', null, { email: 'nv3@itdesk.test', password: BAD });
+      await call('post', '/auth/login', null, { email: 'employee3@itdesk.local', password: BAD });
     }
     const locked = await call('post', '/auth/login', null, {
-      email: 'nv3@itdesk.test',
+      email: 'employee3@itdesk.local',
       password: PASSWORD,
     });
     expect(locked.status).toBe(423);
     expect(locked.body.error.code).toBe('ACCOUNT_LOCKED');
 
-    const admin = await loginAs('admin@itdesk.test');
-    const { rows } = await query("SELECT id FROM users WHERE email = 'nv3@itdesk.test'");
+    const admin = await loginAs('admin@itdesk.local');
+    const { rows } = await query("SELECT id FROM users WHERE email = 'employee3@itdesk.local'");
     const unlock = await call('post', `/admin/users/${rows[0].id}/unlock`, admin);
     expect(unlock.status).toBe(200);
     expect(unlock.body.data.isLocked).toBe(false);
     const again = await call('post', '/auth/login', null, {
-      email: 'nv3@itdesk.test',
+      email: 'employee3@itdesk.local',
       password: PASSWORD,
     });
     expect(again.status).toBe(200);
@@ -73,13 +76,13 @@ describe('Xác thực và phiên', () => {
   });
 
   it('/auth/me trả đúng người dùng', async () => {
-    const res = await call('get', '/auth/me', await loginAs('agent1@itdesk.test'));
-    expect(res.body.data).toMatchObject({ email: 'agent1@itdesk.test', role: 'agent' });
+    const res = await call('get', '/auth/me', await loginAs('agent1@itdesk.local'));
+    expect(res.body.data).toMatchObject({ email: 'agent1@itdesk.local', role: 'agent' });
   });
 
   it('tài khoản bị vô hiệu hóa thì token cũ không dùng được nữa', async () => {
-    const token = await loginAs('nv5@itdesk.test');
-    await query("UPDATE users SET is_active = FALSE WHERE email = 'nv5@itdesk.test'");
+    const token = await loginAs('employee5@itdesk.local');
+    await query("UPDATE users SET is_active = FALSE WHERE email = 'employee5@itdesk.local'");
     expect((await call('get', '/auth/me', token)).status).toBe(401);
   });
 });
@@ -88,7 +91,7 @@ describe('Đổi và đặt lại mật khẩu', () => {
   const NEW = 'MatKhauMoi#2026';
 
   it('đổi mật khẩu cần mật khẩu cũ đúng và đạt chính sách', async () => {
-    const token = await loginAs('nv4@itdesk.test');
+    const token = await loginAs('employee4@itdesk.local');
     const wrongOld = await call('post', '/auth/change-password', token, {
       currentPassword: 'sai',
       newPassword: NEW,
@@ -105,19 +108,21 @@ describe('Đổi và đặt lại mật khẩu', () => {
     });
     expect(ok.status).toBe(200);
     const oldLogin = await call('post', '/auth/login', null, {
-      email: 'nv4@itdesk.test',
+      email: 'employee4@itdesk.local',
       password: PASSWORD,
     });
     expect(oldLogin.status).toBe(401);
     const newLogin = await call('post', '/auth/login', null, {
-      email: 'nv4@itdesk.test',
+      email: 'employee4@itdesk.local',
       password: NEW,
     });
     expect(newLogin.status).toBe(200);
   });
 
   it('forgot-password luôn trả 200 dù email có tồn tại hay không', async () => {
-    const a = await call('post', '/auth/forgot-password', null, { email: 'nv1@itdesk.test' });
+    const a = await call('post', '/auth/forgot-password', null, {
+      email: 'employee1@itdesk.local',
+    });
     const b = await call('post', '/auth/forgot-password', null, { email: 'khong.co@itdesk.test' });
     expect(a.status).toBe(200);
     expect(b.body).toEqual(a.body);
@@ -131,7 +136,7 @@ describe('Đổi và đặt lại mật khẩu', () => {
       const hash = crypto.createHash('sha256').update(token).digest('hex');
       await query(
         `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
-         SELECT id, $1, now() + make_interval(mins => $2) FROM users WHERE email = 'nv2@itdesk.test'`,
+         SELECT id, $1, now() + make_interval(mins => $2) FROM users WHERE email = 'employee2@itdesk.local'`,
         [hash, minutes],
       );
       return token;
@@ -147,7 +152,7 @@ describe('Đổi và đặt lại mật khẩu', () => {
     });
     expect(expired.body.error.code).toBe('INVALID_TOKEN');
     const login = await call('post', '/auth/login', null, {
-      email: 'nv2@itdesk.test',
+      email: 'employee2@itdesk.local',
       password: 'DatLaiMatKhau#99',
     });
     expect(login.status).toBe(200);

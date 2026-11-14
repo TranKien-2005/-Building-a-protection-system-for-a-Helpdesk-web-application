@@ -9,7 +9,9 @@ const slaHours = (t) => Math.round((new Date(t.dueAt) - new Date(t.createdAt)) /
 beforeAll(async () => {
   await resetDb();
   [nv1, nv2, agent1, agent2, agent3, admin] = await Promise.all(
-    ['nv1', 'nv2', 'agent1', 'agent2', 'agent3', 'admin'].map((n) => loginAs(`${n}@itdesk.test`)),
+    ['employee1', 'employee2', 'agent1', 'agent2', 'agent3', 'admin'].map((n) =>
+      loginAs(`${n}@itdesk.local`),
+    ),
   );
 });
 afterAll(closeDb);
@@ -60,9 +62,13 @@ describe('Phân quyền xem ticket', () => {
     const t = (await newTicket(nv2)).body.data; // phòng Nhân sự, chưa giao
     expect((await call('get', `/tickets/${t.id}`, agent1)).status).toBe(200);
     await call('patch', `/tickets/${t.id}`, agent1, {
-      assigneeId: await idOf('agent1@itdesk.test'),
+      assigneeId: await idOf('agent1@itdesk.local'),
     });
-    expect((await call('get', `/tickets/${t.id}`, agent3)).status).toBe(404); // agent3 thuộc Kế toán
+    // seed xếp cả 3 agent vào IT; chuyển agent3 sang Kế toán để kiểm tra phạm vi theo phòng ban
+    await query(
+      "UPDATE users SET department_id = (SELECT id FROM departments WHERE name = 'Kế toán') WHERE email = 'agent3@itdesk.local'",
+    );
+    expect((await call('get', `/tickets/${t.id}`, agent3)).status).toBe(404);
   });
 
   it('ticket mật: chỉ người tạo, kỹ thuật viên được giao và admin', async () => {
@@ -77,7 +83,7 @@ describe('Phân quyền xem ticket', () => {
     expect(inList).toBe(false);
 
     await call('patch', `/tickets/${t.id}`, admin, {
-      assigneeId: await idOf('agent1@itdesk.test'),
+      assigneeId: await idOf('agent1@itdesk.local'),
     });
     expect((await call('get', `/tickets/${t.id}`, agent1)).status).toBe(200);
     expect((await call('get', `/tickets/${t.id}`, agent2)).status).toBe(404);
@@ -121,12 +127,12 @@ describe('Cập nhật ticket', () => {
 
   it('agent nhận việc nhưng không giao cho người khác; admin giao được cho agent/admin', async () => {
     const t = (await newTicket(nv1)).body.data;
-    const other = await idOf('agent2@itdesk.test');
+    const other = await idOf('agent2@itdesk.local');
     expect((await call('patch', `/tickets/${t.id}`, agent1, { assigneeId: other })).status).toBe(
       403,
     );
     const take = await call('patch', `/tickets/${t.id}`, agent1, {
-      assigneeId: await idOf('agent1@itdesk.test'),
+      assigneeId: await idOf('agent1@itdesk.local'),
     });
     expect(take.status).toBe(200);
     expect(take.body.data.assignee.fullName).toBe('Trần Thị Bình');
@@ -134,7 +140,7 @@ describe('Cập nhật ticket', () => {
       200,
     );
     const bad = await call('patch', `/tickets/${t.id}`, admin, {
-      assigneeId: await idOf('nv1@itdesk.test'),
+      assigneeId: await idOf('employee1@itdesk.local'),
     });
     expect(bad.body.error.code).toBe('INVALID_ASSIGNEE');
   });

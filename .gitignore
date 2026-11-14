@@ -15,3 +15,6 @@ pgdata/
 logs/
 uploads-test/
 *.tsbuildinfo
+
+# Bản sao lưu thủ công (xem README mục 6)
+backup/
