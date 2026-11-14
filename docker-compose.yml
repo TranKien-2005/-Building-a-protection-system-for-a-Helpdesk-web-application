@@ -1,0 +1,95 @@
+# ITDesk — môi trường lab: db + api + web (điểm vào duy nhất, cổng 8080).
+#
+# Chạy (từ thư mục itdesk/), chọn chế độ bằng file env:
+#   docker compose --env-file backend/.env.baseline up -d --build
+#   docker compose --env-file backend/.env.hardened up -d --build
+#
+# Compose nội suy biến từ --env-file và truyền cho api. Biến bắt buộc không có giá trị mặc định
+# (không hard-code bí mật); thiếu biến thì compose báo lỗi ngay.
+name: itdesk
+
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-itdesk}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Thiếu POSTGRES_PASSWORD - hãy chạy với --env-file backend/.env.baseline hoặc .env.hardened}
+      POSTGRES_DB: ${POSTGRES_DB:-itdesk}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    # Không publish cổng 5432 ra máy host: chỉ api trong mạng nội bộ truy cập được.
+
+  api:
+    build:
+      context: ./backend
+    image: itdesk-api:lab
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # Cấu hình theo chế độ (baseline / hardened), lấy từ --env-file
+      NODE_ENV: ${NODE_ENV:-production}
+      JWT_SECRET: ${JWT_SECRET:?Thiếu JWT_SECRET}
+      JWT_EXPIRES_IN: ${JWT_EXPIRES_IN:-30m}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      RATE_LIMIT_ENABLED: ${RATE_LIMIT_ENABLED:-true}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-120}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-10}
+      LOGIN_MAX_ATTEMPTS: ${LOGIN_MAX_ATTEMPTS:-5}
+      LOGIN_LOCK_MINUTES: ${LOGIN_LOCK_MINUTES:-15}
+      PASSWORD_MIN_LENGTH: ${PASSWORD_MIN_LENGTH:-10}
+      PASSWORD_REQUIRE_COMPLEXITY: ${PASSWORD_REQUIRE_COMPLEXITY:-true}
+      VERBOSE_ERRORS: ${VERBOSE_ERRORS:-false}
+      ENABLE_SWAGGER: ${ENABLE_SWAGGER:-false}
+      SECURITY_HEADERS: ${SECURITY_HEADERS:-full}
+      MAX_UPLOAD_MB: ${MAX_UPLOAD_MB:-5}
+      ALLOWED_UPLOAD_TYPES: ${ALLOWED_UPLOAD_TYPES:-image/png,image/jpeg,application/pdf,text/plain}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
+      # Giá trị cố định cho môi trường container
+      PORT: '4000'
+      DATABASE_URL: postgres://${POSTGRES_USER:-itdesk}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-itdesk}
+      UPLOAD_DIR: /app/uploads
+      LOG_FILE: /var/log/itdesk/app.log
+      # Số lớp proxy phía trước api (nginx = 1; khi chèn thêm WAF thì đặt 2) để lấy đúng IP client
+      TRUST_PROXY: ${TRUST_PROXY_HOPS:-1}
+      # Tự chạy migration khi khởi động; chỉ nạp dữ liệu giả khi DB chưa có người dùng nào
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
+      AUTO_SEED: ${AUTO_SEED:-true}
+    volumes:
+      - uploads:/app/uploads
+      - logs:/var/log/itdesk
+    # Không publish cổng 4000: mọi truy cập đi qua web (8080).
+
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    image: itdesk-web:lab
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    # Điểm vào duy nhất. Khi thêm WAF: cho WAF giữ cổng ${WEB_PORT}, chuyển web sang `expose`
+    # và trỏ WAF về web:8080; cách truy cập http://localhost:8080 không đổi.
+    ports:
+      - '${WEB_PORT:-8080}:8080'
+
+# Volume đặt tên cố định (không bị thêm tiền tố) để sao lưu/khôi phục:
+#   docker run --rm -v itdesk_pgdata:/data -v "$PWD":/backup alpine tar czf /backup/pgdata.tgz -C /data .
+volumes:
+  pgdata:
+    name: itdesk_pgdata
+  uploads:
+    name: itdesk_uploads
+  logs:
+    name: itdesk_logs

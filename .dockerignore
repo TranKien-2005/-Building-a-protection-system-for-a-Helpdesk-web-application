@@ -1,0 +1,11 @@
+# Dùng cho build web (context = itdesk/). Chỉ cần frontend/ và docker/nginx/.
+backend
+docs
+**/node_modules
+**/dist
+**/.env
+**/.env.*
+**/logs
+**/uploads
+**/*.tsbuildinfo
+.git
