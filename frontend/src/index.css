@@ -1,0 +1,107 @@
+@import '@fontsource-variable/inter';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 248 250 252; /* slate-50 */
+    --surface: 255 255 255;
+    --subtle: 241 245 249; /* slate-100 */
+    --line: 226 232 240; /* slate-200 */
+    --foreground: 15 23 42; /* slate-900 */
+    --muted: 71 85 105; /* slate-600 */
+    --brand: 79 70 229; /* indigo-600 */
+    --primary-soft: 238 242 255; /* indigo-50 */
+    --secondary: 13 148 136; /* teal-600 */
+    color-scheme: light;
+  }
+  .dark {
+    --background: 2 6 23; /* slate-950 */
+    --surface: 15 23 42; /* slate-900 */
+    --subtle: 30 41 59; /* slate-800 */
+    --line: 51 65 85; /* slate-700 */
+    --foreground: 241 245 249;
+    --muted: 148 163 184; /* slate-400 */
+    --brand: 165 180 252; /* indigo-300 */
+    --primary-soft: 49 46 129;
+    --secondary: 45 212 191; /* teal-400 */
+    color-scheme: dark;
+  }
+  * {
+    @apply border-line;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background font-sans text-sm text-foreground antialiased;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary ring-offset-2 ring-offset-background;
+  }
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer components {
+  /* Markdown đã sanitize: định dạng gọn, không cần plugin typography */
+  .prose-lite {
+    @apply text-[0.9375rem] leading-7 text-foreground;
+    overflow-wrap: anywhere;
+  }
+  .prose-lite > * + * {
+    @apply mt-3;
+  }
+  .prose-lite h1,
+  .prose-lite h2,
+  .prose-lite h3 {
+    @apply mt-5 font-semibold tracking-tight;
+  }
+  .prose-lite h1 {
+    @apply text-xl;
+  }
+  .prose-lite h2 {
+    @apply text-lg;
+  }
+  .prose-lite ul {
+    @apply list-disc pl-6;
+  }
+  .prose-lite ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-lite a {
+    @apply font-medium text-brand underline underline-offset-2;
+  }
+  .prose-lite blockquote {
+    @apply border-l-4 border-primary/40 pl-4 text-muted;
+  }
+  .prose-lite code {
+    @apply rounded-md bg-subtle px-1.5 py-0.5 font-mono text-[0.85em];
+  }
+  .prose-lite pre {
+    @apply overflow-x-auto rounded-xl bg-subtle p-4;
+  }
+  .prose-lite pre code {
+    @apply bg-transparent p-0;
+  }
+  .prose-lite table {
+    @apply block w-full overflow-x-auto text-left text-sm;
+  }
+  .prose-lite th,
+  .prose-lite td {
+    @apply border border-line px-3 py-1.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

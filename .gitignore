@@ -1,0 +1,17 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+uploads/
+backups/
+*.log
+.DS_Store
+.vscode/
+.idea/
+pgdata/
+logs/
+uploads-test/
+*.tsbuildinfo
