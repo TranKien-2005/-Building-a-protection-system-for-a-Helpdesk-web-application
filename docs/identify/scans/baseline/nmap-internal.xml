@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.98 scan initiated Sun Nov 15 03:02:13 2026 as: /usr/bin/nmap -sV -p 80,443,3000,4000,5432,8080 -oX - web api db -->
+<nmaprun scanner="nmap" args="/usr/bin/nmap -sV -p 80,443,3000,4000,5432,8080 -oX - web api db" start="1794711733" startstr="Sun Nov 15 03:02:13 2026" version="7.98" xmloutputversion="1.05">
+<scaninfo type="syn" protocol="tcp" numservices="6" services="80,443,3000,4000,5432,8080"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.19.0.3" addrtype="ipv4"/>
+<address addr="E2:AE:CF:CB:FB:FB" addrtype="mac"/>
+<hostnames>
+<hostname name="api" type="user"/>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.19.0.4" addrtype="ipv4"/>
+<address addr="AA:A2:59:ED:82:23" addrtype="mac"/>
+<hostnames>
+<hostname name="web" type="user"/>
+</hostnames>
+</hosthint>
+<hosthint><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.19.0.2" addrtype="ipv4"/>
+<address addr="5A:0E:3C:8F:AC:57" addrtype="mac"/>
+<hostnames>
+<hostname name="db" type="user"/>
+</hostnames>
+</hosthint>
+<host starttime="1794711734" endtime="1794711740"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.19.0.4" addrtype="ipv4"/>
+<address addr="AA:A2:59:ED:82:23" addrtype="mac"/>
+<hostnames>
+<hostname name="web" type="user"/>
+<hostname name="itdesk-web-1.itdesk_default" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="80"><state state="closed" reason="reset" reason_ttl="64"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="closed" reason="reset" reason_ttl="64"/><service name="https" method="table" conf="3"/></port>
+<port protocol="tcp" portid="3000"><state state="closed" reason="reset" reason_ttl="64"/><service name="ppp" method="table" conf="3"/></port>
+<port protocol="tcp" portid="4000"><state state="closed" reason="reset" reason_ttl="64"/><service name="remoteanything" method="table" conf="3"/></port>
+<port protocol="tcp" portid="5432"><state state="closed" reason="reset" reason_ttl="64"/><service name="postgresql" method="table" conf="3"/></port>
+<port protocol="tcp" portid="8080"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="nginx" method="probed" conf="10"><cpe>cpe:/a:igor_sysoev:nginx</cpe></service></port>
+</ports>
+<times srtt="18" rttvar="896" to="100000"/>
+</host>
+<host starttime="1794711734" endtime="1794711740"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.19.0.3" addrtype="ipv4"/>
+<address addr="E2:AE:CF:CB:FB:FB" addrtype="mac"/>
+<hostnames>
+<hostname name="api" type="user"/>
+<hostname name="itdesk-api-1.itdesk_default" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="80"><state state="closed" reason="reset" reason_ttl="64"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="closed" reason="reset" reason_ttl="64"/><service name="https" method="table" conf="3"/></port>
+<port protocol="tcp" portid="3000"><state state="closed" reason="reset" reason_ttl="64"/><service name="ppp" method="table" conf="3"/></port>
+<port protocol="tcp" portid="4000"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="http" product="Node.js Express framework" method="probed" conf="10"><cpe>cpe:/a:nodejs:node.js</cpe></service></port>
+<port protocol="tcp" portid="5432"><state state="closed" reason="reset" reason_ttl="64"/><service name="postgresql" method="table" conf="3"/></port>
+<port protocol="tcp" portid="8080"><state state="closed" reason="reset" reason_ttl="64"/><service name="http-proxy" method="table" conf="3"/></port>
+</ports>
+<times srtt="41" rttvar="910" to="100000"/>
+</host>
+<host starttime="1794711734" endtime="1794711740"><status state="up" reason="arp-response" reason_ttl="0"/>
+<address addr="172.19.0.2" addrtype="ipv4"/>
+<address addr="5A:0E:3C:8F:AC:57" addrtype="mac"/>
+<hostnames>
+<hostname name="db" type="user"/>
+<hostname name="itdesk-db-1.itdesk_default" type="PTR"/>
+</hostnames>
+<ports><port protocol="tcp" portid="80"><state state="closed" reason="reset" reason_ttl="64"/><service name="http" method="table" conf="3"/></port>
+<port protocol="tcp" portid="443"><state state="closed" reason="reset" reason_ttl="64"/><service name="https" method="table" conf="3"/></port>
+<port protocol="tcp" portid="3000"><state state="closed" reason="reset" reason_ttl="64"/><service name="ppp" method="table" conf="3"/></port>
+<port protocol="tcp" portid="4000"><state state="closed" reason="reset" reason_ttl="64"/><service name="remoteanything" method="table" conf="3"/></port>
+<port protocol="tcp" portid="5432"><state state="open" reason="syn-ack" reason_ttl="64"/><service name="postgresql" product="PostgreSQL DB" version="9.6.0 or later" method="probed" conf="10"><cpe>cpe:/a:postgresql:postgresql</cpe></service></port>
+<port protocol="tcp" portid="8080"><state state="closed" reason="reset" reason_ttl="64"/><service name="http-proxy" method="table" conf="3"/></port>
+</ports>
+<times srtt="19" rttvar="897" to="100000"/>
+</host>
+<runstats><finished time="1794711740" timestr="Sun Nov 15 03:02:20 2026" summary="Nmap done at Sun Nov 15 03:02:20 2026; 3 IP addresses (3 hosts up) scanned in 7.92 seconds" elapsed="7.92" exit="success"/><hosts up="3" down="0" total="3"/>
+</runstats>
+</nmaprun>

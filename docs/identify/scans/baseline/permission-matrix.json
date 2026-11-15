@@ -1,0 +1,744 @@
+[
+  {
+    "role": "employee",
+    "ep": "GET /api/auth/me",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/auth/me",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/auth/me",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/categories",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/categories",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/categories",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/agents",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/agents",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/agents",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/dashboard/summary",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/dashboard/summary",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/dashboard/summary",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/admin/users",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/admin/users",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/admin/users",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/admin/departments",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/admin/departments",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/admin/departments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/admin/categories",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/admin/categories",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/admin/categories",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/admin/audit-logs?pageSize=1",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/admin/audit-logs?pageSize=1",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/admin/audit-logs?pageSize=1",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "POST /api/admin/users",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "POST /api/admin/users",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "PATCH /api/admin/users/1",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "PATCH /api/admin/users/1",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "POST /api/admin/users/1/unlock",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "POST /api/admin/users/1/unlock",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "POST /api/admin/departments",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "POST /api/admin/departments",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "POST /api/admin/categories",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "POST /api/admin/categories",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0021 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0021 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0021 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0021 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0021 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0021 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0017 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0017 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0017 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0017 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0017 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0017 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0013 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0013 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0013 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0013 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0013 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0013 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0009 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0009 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0009 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0009 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0009 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0009 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0005 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0005 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0005 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0005 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0005 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0005 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0001 (mật)",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0001 (mật)/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0001 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0001 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0001 (mật)",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0001 (mật)/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0061",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0061/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0061",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0061/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0061",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0061/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0058",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0058/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0058",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0058/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0058",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0058/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0045",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0045/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0045",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0045/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0045",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0045/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0059",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0059/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0059",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0059/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0059",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0059/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0060",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "GET /api/tickets/TCK-0060/comments",
+    "got": 404,
+    "exp": 404,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0060",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "GET /api/tickets/TCK-0060/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0060",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "admin",
+    "ep": "GET /api/tickets/TCK-0060/comments",
+    "got": 200,
+    "exp": 200,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "Danh sách /tickets không chứa ticket mật ngoài quyền",
+    "got": 0,
+    "exp": 0,
+    "ok": true
+  },
+  {
+    "role": "agent",
+    "ep": "Danh sách /tickets không chứa ticket mật ngoài quyền",
+    "got": 0,
+    "exp": 0,
+    "ok": true
+  },
+  {
+    "role": "employee",
+    "ep": "PATCH /api/tickets/TCK-0061 đổi priority",
+    "got": 403,
+    "exp": 403,
+    "ok": true
+  }
+]

@@ -1,0 +1,115 @@
+{
+  "mode": "baseline",
+  "startedAt": "2026-11-15T03:04:05.280Z",
+  "finishedAt": "2026-11-15T03:08:15.800Z",
+  "results": [
+    {
+      "id": "D1a",
+      "name": "Header bảo mật (CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy) trên trang web",
+      "status": "Fail",
+      "evidence": "Có 3/5: x-frame-options, x-content-type-options, referrer-policy; thiếu: content-security-policy, strict-transport-security"
+    },
+    {
+      "id": "D1b",
+      "name": "Header bảo mật trên phản hồi API (/api/health)",
+      "status": "Fail",
+      "evidence": "Có 0/5: không có"
+    },
+    {
+      "id": "D1c",
+      "name": "Không lộ header X-Powered-By / Server (web + API)",
+      "status": "Fail",
+      "evidence": "web: server: nginx; api: x-powered-by: Express; server: nginx"
+    },
+    {
+      "id": "D2",
+      "name": "CORS: Origin lạ không được cho phép",
+      "status": "Fail",
+      "evidence": "GET: ACAO=http://evil.example; preflight 204: ACAO=http://evil.example"
+    },
+    {
+      "id": "D3",
+      "name": "Thông báo lỗi không lộ chi tiết nội bộ (stack, đường dẫn, SQL)",
+      "status": "Pass",
+      "evidence": "404: 401 {\"error\":{\"code\":\"UNAUTHENTICATED\",\"message\":\"Bạn cần đăng nhập.\",\"details\":[]}} | JSON sai: 400 {\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"JSON không hợp lệ.\",\"details\":[]}}"
+    },
+    {
+      "id": "D4a",
+      "name": "Swagger/OpenAPI không công khai",
+      "status": "Fail",
+      "evidence": "/api/docs→200; /api/docs/→200; /api/openapi.json→401; /api/swagger.json→401; /api-docs→200; /api/health→200"
+    },
+    {
+      "id": "D4b",
+      "name": "/api/health không lộ thông tin nhạy cảm (phiên bản, đường dẫn, cấu hình)",
+      "status": "Pass",
+      "evidence": "{\"data\":{\"status\":\"ok\",\"db\":\"up\",\"uptime\":1771.141598203}}"
+    },
+    {
+      "id": "D7",
+      "name": "JWT: thuật toán HS256, hạn ≤ 1 giờ, payload không chứa dữ liệu nhạy cảm",
+      "status": "Fail",
+      "evidence": "header={\"alg\":\"HS256\",\"typ\":\"JWT\"}; trường payload: role, iat, exp, sub; hạn = 2592000s (30.00 ngày); trường nhạy cảm: không"
+    },
+    {
+      "id": "D6",
+      "name": "Ma trận phân quyền (106 yêu cầu: employee/agent/admin)",
+      "status": "Pass",
+      "evidence": "Mọi mã trả về khớp ma trận quyền"
+    },
+    {
+      "id": "D8a",
+      "name": "Upload: loại tệp không được phép (.exe, .html) bị từ chối",
+      "status": "Pass",
+      "evidence": ".exe→415; .html→415; \"tep.txt.exe\" (khai MIME text/plain)→415"
+    },
+    {
+      "id": "D8b",
+      "name": "Upload: tệp vượt dung lượng bị từ chối (thử 21 MB)",
+      "status": "Pass",
+      "evidence": "21 MB→413 {\"error\":{\"code\":\"PAYLOAD_TOO_LARGE\",\"message\":\"Tệp vượt quá dung lượng cho phép.\",\"details\":[]}}"
+    },
+    {
+      "id": "D8c",
+      "name": "Upload: tệp hợp lệ được chấp nhận",
+      "status": "Pass",
+      "evidence": "hop-le.txt→201 (tên lưu trên đĩa kiểm tra riêng bằng docker exec, xem README scans)"
+    },
+    {
+      "id": "D9",
+      "name": "Chính sách mật khẩu: từ chối mật khẩu ngắn/yếu (đã khôi phục mật khẩu demo)",
+      "status": "Fail",
+      "evidence": "quá ngắn (3) → 400; 8 ký tự, thường (8) → 200; 9 ký tự, đủ loại (9) → 200; 11 ký tự, không phức tạp (11) → 200"
+    },
+    {
+      "id": "D5a",
+      "name": "Giới hạn tần suất: đăng nhập sai liên tiếp bị 429 (tối đa 12 lần thử)",
+      "status": "Fail",
+      "evidence": "Mã trả về lần 1..12: 401,401,401,401,401,401,401,401,401,401,401,401; 429 bắt đầu ở lần không có"
+    },
+    {
+      "id": "D5b",
+      "name": "Khóa tài khoản sau nhiều lần sai (423)",
+      "status": "Fail",
+      "evidence": "423 bắt đầu ở lần không có (ngưỡng cấu hình: 1000)"
+    },
+    {
+      "id": "D5c",
+      "name": "Admin mở khóa tài khoản qua API",
+      "status": "Info",
+      "evidence": "Không có tài khoản bị khóa nên không cần mở khóa"
+    },
+    {
+      "id": "D5d",
+      "name": "Tài khoản demo đăng nhập lại được sau thử nghiệm",
+      "status": "Pass",
+      "evidence": "HTTP 200"
+    },
+    {
+      "id": "D10",
+      "name": "Sự kiện bảo mật được ghi vào audit_logs trong lần chạy này",
+      "status": "Pass",
+      "evidence": "Số bản ghi từ 2026-11-15T03:04:05.280Z: login_failed=12, account_locked=0, forbidden_access=20, password_changed=6, attachment_uploaded=1, login_success=5"
+    }
+  ]
+}

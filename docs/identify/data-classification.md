@@ -1,82 +1,67 @@
-# Phân loại dữ liệu và mức quan trọng tài sản (ID.AM-5)
-
-Mã tài sản `A-xx` tham chiếu [asset-inventory.md](asset-inventory.md). Ngày lập: 15/11/2026.
+# Phân loại dữ liệu và mức quan trọng của tài sản — ITDesk (ID.AM-5)
 
 ## 1. Thang phân loại
 
-### 1.1 Mức nhạy cảm của dữ liệu
+**Mức nhạy cảm của dữ liệu**
 
-| Mức | Định nghĩa trong ITDesk | Ví dụ |
+| Mức | Ý nghĩa | Hệ quả nếu lộ |
 |---|---|---|
-| **Công khai** | Lộ ra không gây hại; có thể xem khi chưa đăng nhập | Trang đăng nhập, mã JS/CSS của bản build, `/api/health` |
-| **Nội bộ** | Chỉ người đã đăng nhập trong công ty được xem; lộ ra gây hại nhỏ đến vừa | Danh mục, phòng ban, ticket thường, bình luận công khai |
-| **Nhạy cảm** | Chỉ một nhóm người cụ thể được xem; lộ ra gây hại lớn (riêng tư, tài chính, chiếm quyền) | Ticket mật, bình luận nội bộ, băm mật khẩu, bí mật cấu hình, audit log |
+| Công khai | Ai cũng xem được, không gây hại | Không đáng kể |
+| Nội bộ | Chỉ dùng trong tổ chức | Ảnh hưởng vận hành, uy tín ở mức vừa |
+| Nhạy cảm | Giới hạn theo người/vai trò | Gây hại cho cá nhân hoặc tổ chức, vi phạm quyền riêng tư |
 
-### 1.2 Mức quan trọng theo C-I-A
+**Mức quan trọng theo C-I-A** (Thấp = 1, Trung bình = 2, Cao = 3): **C**onfidentiality – bảo mật; **I**ntegrity – toàn vẹn; **A**vailability – sẵn sàng.
 
-| Mức | Bảo mật (C) | Toàn vẹn (I) | Sẵn sàng (A) |
-|---|---|---|---|
-| **Cao** | Lộ ra dẫn đến chiếm quyền, lộ dữ liệu cá nhân/nhân sự | Bị sửa dẫn đến sai quyết định, mất chứng cứ hoặc leo thang quyền | Mất thì toàn bộ hệ thống dừng hoặc không khôi phục được |
-| **Trung bình** | Lộ ra gây hại trong phạm vi một phòng ban | Bị sửa gây nhầm lẫn nhưng phát hiện và sửa được | Mất làm gián đoạn một phần, khôi phục trong vài giờ |
-| **Thấp** | Thông tin đã công khai hoặc vô hại | Bị sửa ít ảnh hưởng | Mất gần như không ảnh hưởng nghiệp vụ |
+> Toàn bộ dữ liệu trong lab là dữ liệu giả. Mức phân loại dưới đây đánh giá **như thể** hệ thống chạy thật trong doanh nghiệp.
 
-Quy ước: dữ liệu giả của lab được đánh giá **như thể là dữ liệu thật** của một doanh nghiệp, để kết quả có ý nghĩa cho bài đánh giá.
+## 2. Phân loại dữ liệu chính
 
-## 2. Phân loại tài sản dữ liệu
-
-| # | Dữ liệu | Nơi lưu | Phân loại | C | I | A | Lý do |
+| Mã | Tài sản dữ liệu | Vị trí | Phân loại | C | I | A | Lý do |
 |---|---|---|---|---|---|---|---|
-| D-01 | **Ticket mật** (`is_confidential = true`) cùng bình luận và tệp đính kèm của nó | `tickets`, `comments`, `attachments` (A-42, A-43) | Nhạy cảm | **Cao** | **Cao** | Trung bình | Nội dung về lương, nhân sự nghỉ việc, sự cố bảo mật, mất thiết bị. Lộ ra vi phạm quyền riêng tư; bị sửa làm sai lệch điều tra. Mất tạm thời vẫn xử lý được bằng kênh khác |
-| D-02 | **Băm mật khẩu** (bcrypt) | `users.password_hash` (A-42) | Nhạy cảm | **Cao** | **Cao** | Trung bình | Lộ ra cho phép bẻ khóa ngoại tuyến (mật khẩu demo dùng chung càng dễ). Bị sửa thì kẻ tấn công đặt được mật khẩu của người khác, kể cả admin |
-| D-03 | **Bí mật cấu hình**: `JWT_SECRET`, `POSTGRES_PASSWORD`, `SEED_PASSWORD` | `backend/.env.*` (A-36), biến môi trường container | Nhạy cảm | **Cao** | **Cao** | **Cao** | Có `JWT_SECRET` là tự ký được token admin; có mật khẩu DB (role superuser) là toàn quyền CSDL. Mất hoặc sai thì api không khởi động được |
-| D-04 | **Token đặt lại mật khẩu** | `password_reset_tokens` (chỉ lưu băm), log `mail_mock` (A-44) | Nhạy cảm | **Cao** | Trung bình | Thấp | Token gốc xuất hiện trong log; ai đọc được log trong 30 phút có thể đổi mật khẩu người khác |
-| D-05 | **Thông tin người dùng**: email, họ tên, vai trò, phòng ban, trạng thái khóa, lần đăng nhập cuối | `users` (A-42) | Nội bộ (vai trò và trạng thái khóa: Nhạy cảm) | Trung bình | **Cao** | Trung bình | Email và họ tên là dữ liệu cá nhân, giúp dò tài khoản hoặc lừa đảo. Cột `role` bị sửa thì leo thang quyền; `is_active`/`locked_until` bị sửa thì vô hiệu hóa biện pháp khóa |
-| D-06 | **Audit log** | `audit_logs` (A-42) | Nhạy cảm | Trung bình | **Cao** | Trung bình | Chứa IP, user agent, hành động của từng người. Là chứng cứ cho Detect/Respond: bị xóa hoặc sửa thì mất dấu vết sự cố |
-| D-07 | **Log ứng dụng** `app.log` và log container | A-44, A-45 | Nhạy cảm | Trung bình | **Cao** | Trung bình | Như D-06, kèm token đặt lại mật khẩu (D-04) và email trong sự kiện đăng nhập sai. Không xoay vòng nên có thể đầy ổ đĩa |
-| D-08 | **Tệp đính kèm** (ticket thường) | A-43 và `attachments` | Nội bộ | Trung bình | Trung bình | Trung bình | Ảnh chụp màn hình, báo cáo, nhật ký lỗi có thể lộ thông tin nội bộ. Tệp độc hại tải lên là rủi ro cho người tải về |
-| D-09 | **Ticket thường và bình luận công khai** | `tickets`, `comments` | Nội bộ | Trung bình | **Cao** | **Cao** | Đây là dữ liệu nghiệp vụ chính: bị sửa trạng thái/người được giao làm sai luồng xử lý và SLA; mất thì bộ phận IT không biết việc cần làm |
-| D-10 | **Bình luận nội bộ** (`is_internal = true`) | `comments` | Nhạy cảm | **Cao** | Trung bình | Thấp | Ghi chú kỹ thuật chỉ dành cho agent/admin; người yêu cầu không được thấy |
-| D-11 | **Danh mục, phòng ban** | `categories`, `departments` | Nội bộ | Thấp | Trung bình | Trung bình | Ít nhạy cảm; bị sửa ảnh hưởng phân loại và phạm vi phòng ban của agent |
-| D-12 | **JWT đang lưu ở trình duyệt** | `sessionStorage` của trình duyệt | Nhạy cảm | **Cao** | Trung bình | Thấp | Ai lấy được token là đăng nhập thay chủ token đến khi hết hạn (baseline 30 ngày, hardened 30 phút) |
-| D-13 | **Mã nguồn và lược đồ CSDL** | A-34, A-37 | Nội bộ | Trung bình | **Cao** | Trung bình | Lộ ra giúp kẻ tấn công tìm lỗi nhanh hơn; bị sửa là chèn mã độc vào bản build |
-| D-14 | **Trang công khai và tài nguyên tĩnh** (login, JS/CSS) | A-04 | Công khai | Thấp | **Cao** | **Cao** | Không bí mật, nhưng bị sửa (chèn script) sẽ đánh cắp mật khẩu của mọi người dùng; không truy cập được thì cả hệ thống dừng |
-| D-15 | **Tài liệu API** Swagger | `/api/docs` (A-05) | Nội bộ | Trung bình | Thấp | Thấp | Ở baseline mở cho mọi người, giúp kẻ tấn công liệt kê endpoint |
+| D-01 | Ticket thường (tiêu đề, mô tả, trạng thái) | `tickets` (A-31) | Nội bộ | 2 | 2 | 3 | Mô tả sự cố nội bộ; mất/sai làm gián đoạn hỗ trợ; hệ thống chính phục vụ công việc hằng ngày |
+| D-02 | Ticket mật (`is_confidential = true`; 6 ticket) | `tickets` | **Nhạy cảm** | 3 | 3 | 2 | Có thể chứa sự cố nhân sự/an ninh/tài chính; chỉ người tạo, kỹ thuật viên được giao và admin được xem; lộ gây hại trực tiếp |
+| D-03 | Bình luận công khai | `comments` | Nội bộ | 2 | 2 | 2 | Trao đổi xử lý sự cố |
+| D-04 | Bình luận nội bộ (`is_internal`) | `comments` | **Nhạy cảm** | 3 | 2 | 2 | Ghi chú của kỹ thuật viên, employee không được thấy |
+| D-05 | Thông tin người dùng (họ tên, email, phòng ban, vai trò) | `users`, `departments` | **Nhạy cảm** | 3 | 3 | 2 | Dữ liệu cá nhân; vai trò quyết định quyền truy cập, sai vai trò dẫn tới leo thang đặc quyền |
+| D-06 | Mật khẩu băm (bcrypt) | `users.password_hash` | **Nhạy cảm** | 3 | 3 | 1 | Lộ băm cho phép dò mật khẩu ngoại tuyến; sửa băm = chiếm tài khoản |
+| D-07 | Token đặt lại mật khẩu | `password_reset_tokens` | **Nhạy cảm** | 3 | 3 | 1 | Sở hữu token = chiếm tài khoản; sống ngắn |
+| D-08 | Tệp đính kèm | `itdesk_uploads` (A-32) + bảng `attachments` | Nội bộ – có thể Nhạy cảm | 3 | 2 | 2 | Có thể chứa ảnh chụp màn hình, nhật ký, tài liệu nội bộ; tệp tải lên cũng là kênh đưa nội dung độc hại vào hệ thống |
+| D-09 | Audit log (`audit_logs`) | `audit_logs` | **Nhạy cảm** | 2 | 3 | 2 | Bằng chứng điều tra sự cố; bị sửa/xóa thì mất khả năng truy vết; chứa IP, hành động của người dùng |
+| D-10 | Log ứng dụng JSON | `itdesk_logs` (A-33) | Nội bộ | 2 | 3 | 2 | Nguồn dữ liệu cho Detect; cần giữ nguyên vẹn; không được chứa mật khẩu/token |
+| D-11 | Danh mục, phòng ban | `categories`, `departments` | Nội bộ | 1 | 2 | 2 | Dữ liệu tham chiếu, ít nhạy cảm nhưng sai sẽ làm lệch phân công |
+| D-12 | Khóa ký JWT, mật khẩu DB, mật khẩu seed | Tệp env, biến môi trường | **Nhạy cảm** | 3 | 3 | 3 | Lộ khóa JWT = giả mạo mọi tài khoản; lộ mật khẩu DB = truy cập toàn bộ dữ liệu |
+| D-13 | Mã nguồn và cấu hình hệ thống | Repo Git, `docker/nginx` | Nội bộ | 2 | 3 | 2 | Cho biết cấu trúc và điểm yếu; sửa trái phép = cài mã độc |
+| D-14 | Bản build front-end, trang đăng nhập | Nginx (A-04) | Công khai | 1 | 3 | 3 | Ai cũng tải được; nhưng bị thay đổi (toàn vẹn) hoặc ngừng phục vụ (sẵn sàng) thì ảnh hưởng toàn bộ người dùng |
 
-## 3. Mức quan trọng của tài sản hệ thống
+## 3. Mức quan trọng của tài sản hạ tầng và phần mềm
 
-Mức C-I-A của mỗi tài sản lấy theo dữ liệu quan trọng nhất mà nó chứa hoặc xử lý.
-
-| Mã | Tài sản | Dữ liệu chứa / xử lý | C | I | A | Ghi chú |
+| Mã tài sản | Tài sản | C | I | A | Điểm (C+I+A) | Lý do |
 |---|---|---|---|---|---|---|
-| A-06 + A-42 | `db` + volume `itdesk_pgdata` | D-01, D-02, D-05, D-06, D-09, D-10, D-11 | **Cao** | **Cao** | **Cao** | Nơi tập trung gần như toàn bộ dữ liệu; role `itdesk` là superuser |
-| A-05 | `api` | Xử lý mọi dữ liệu, giữ D-03 trong biến môi trường | **Cao** | **Cao** | **Cao** | Thực thi xác thực, phân quyền; lỗi ở đây ảnh hưởng mọi dữ liệu |
-| A-36 | File `.env.*` | D-03 | **Cao** | **Cao** | **Cao** | Chỉ có trên máy lab, không có trong Git |
-| A-04 | `web` (nginx) | D-14, chuyển tiếp mọi request | Thấp | **Cao** | **Cao** | Điểm vào duy nhất (A-38) |
-| A-44 + A-45 | Volume `itdesk_logs`, log container | D-04, D-07 | Trung bình | **Cao** | Trung bình | Chứng cứ cho Detect/Respond |
-| A-43 | Volume `itdesk_uploads` | D-01 (phần tệp), D-08 | **Cao** | Trung bình | Trung bình | Chứa tệp của ticket mật |
-| A-01, A-02 | Máy lab, Docker Desktop | Tất cả | **Cao** | **Cao** | **Cao** | Ai có quyền trên máy là đọc được mọi volume và `docker inspect` lộ bí mật |
-| A-50 | Role PostgreSQL `itdesk` | D-01 đến D-11 | **Cao** | **Cao** | Trung bình | Quyền superuser vượt nhu cầu của API |
-| A-46 | Tài khoản admin | Quyền trên mọi dữ liệu ứng dụng | **Cao** | **Cao** | Trung bình | |
-| A-47, A-48 | Tài khoản agent, employee | Dữ liệu trong phạm vi | Trung bình | Trung bình | Thấp | |
-| A-34, A-35 | Mã nguồn, cấu hình hạ tầng | D-13 | Trung bình | **Cao** | Trung bình | |
-| A-13 đến A-33 | Thư viện | Chạy cùng quyền của A-04/A-05 hoặc trong trình duyệt | Trung bình | **Cao** | Trung bình | Lỗ hổng thư viện (`npm audit`) đi thẳng vào tài sản chứa nó |
-| A-03 | Mạng `itdesk_default` | Lưu lượng không mã hóa giữa web, api, db | Trung bình | Trung bình | **Cao** | |
+| A-06 | PostgreSQL (`itdesk-db-1`) | 3 | 3 | 3 | 9 | Chứa toàn bộ dữ liệu; role ứng dụng là superuser nên rủi ro lan rộng |
+| A-31 | Volume `itdesk_pgdata` | 3 | 3 | 3 | 9 | Mất volume = mất toàn bộ dữ liệu (liên quan Recover) |
+| A-05 | API Node.js (`itdesk-api-1`) | 3 | 3 | 3 | 9 | Nơi thực thi phân quyền, xác thực, nghiệp vụ |
+| A-40 | Khóa ký JWT | 3 | 3 | 2 | 8 | Quyết định độ tin cậy của mọi phiên đăng nhập |
+| A-36 | Tài khoản admin | 3 | 3 | 2 | 8 | Toàn quyền quản trị, xem ticket mật, đọc audit log |
+| A-04 | Nginx / web (`itdesk-web-1`) | 2 | 3 | 3 | 8 | Điểm vào duy nhất, mặt tiếp xúc ngoài |
+| A-33 | Volume `itdesk_logs` | 2 | 3 | 2 | 7 | Bằng chứng cho Detect/Respond |
+| A-32 | Volume `itdesk_uploads` | 3 | 2 | 2 | 7 | Tệp người dùng, kênh upload |
+| A-25 | Cổng 8080 | 2 | 2 | 3 | 7 | Cổng duy nhất mở ra ngoài |
+| A-02 | Docker Engine | 2 | 3 | 3 | 8 | Nền tảng chạy mọi thành phần |
+| A-01 | Máy chạy lab | 2 | 3 | 3 | 8 | Vật chứa toàn bộ lab |
+| A-18…A-21 | Thư viện back-end (express, jsonwebtoken, multer, pg...) | 2 | 3 | 2 | 7 | Lỗ hổng thư viện ảnh hưởng trực tiếp lên API |
 
-## 4. Xếp hạng ưu tiên bảo vệ (ID.AM-5)
+## 4. Xếp hạng ưu tiên bảo vệ tài sản (ID.AM-5)
 
-Điểm = C + I + A với Cao = 3, Trung bình = 2, Thấp = 1. Khi bằng điểm, ưu tiên tài sản có C = Cao và tài sản lộ ra ngoài nhiều hơn.
+Thứ hạng dựa trên tổng điểm C+I+A, ưu tiên thêm cho tài sản tiếp xúc trực tiếp với người dùng ngoài.
 
-| Hạng | Tài sản | C-I-A | Điểm | Lý do ưu tiên | Biện pháp dự kiến (giai đoạn) |
-|---|---|---|---|---|---|
-| 1 | `db` + `itdesk_pgdata` (A-06, A-42) | Cao-Cao-Cao | 9 | Chứa toàn bộ dữ liệu nhạy cảm; một điểm hỏng là mất hết | Tách role quyền tối thiểu (Protect), sao lưu `pg_dump` định kỳ (Recover) |
-| 2 | Bí mật cấu hình (A-36, A-51 đến A-53) | Cao-Cao-Cao | 9 | Lộ `JWT_SECRET` hoặc mật khẩu DB là mất toàn bộ quyền kiểm soát | Thay secret giữ chỗ, quy trình quản lý bí mật (Protect) |
-| 3 | `api` (A-05) | Cao-Cao-Cao | 9 | Thực thi xác thực và phân quyền cho mọi dữ liệu | Rà soát và vá code, rate limit, header (Protect); audit log (Detect) |
-| 4 | Máy lab và Docker (A-01, A-02) | Cao-Cao-Cao | 9 | Kiểm soát máy là kiểm soát mọi container | Tắt container ngoài dự án đang mở cổng (`itdesk-pg`), giới hạn người dùng máy |
-| 5 | Tài khoản admin và role `itdesk` (A-46, A-50) | Cao-Cao-Trung bình | 8 | Đích leo thang quyền | Khóa tài khoản, mật khẩu mạnh (Protect); cảnh báo đổi vai trò (Detect) |
-| 6 | `web` (A-04) và cổng 8080 (A-38) | Thấp-Cao-Cao | 7 | Bề mặt tấn công duy nhất từ ngoài | Đặt WAF phía trước (Protect), Fail2ban (Respond) |
-| 7 | Log và audit log (A-44, A-45, bảng `audit_logs`) | Trung bình-Cao-Trung bình | 7 | Chứng cứ cho Detect/Respond; đang chứa token đặt lại mật khẩu | Gửi cảnh báo (Detect), sao lưu, hạn chế ghi dữ liệu nhạy cảm vào log |
-| 8 | `itdesk_uploads` (A-43) | Cao-Trung bình-Trung bình | 7 | Chứa tệp của ticket mật | Kiểm tra tệp tải lên (Protect), sao lưu (Recover) |
-| 9 | Mã nguồn, cấu hình hạ tầng (A-34, A-35) | Trung bình-Cao-Trung bình | 7 | Toàn vẹn của bản build | Kiểm soát thay đổi bằng Git |
-| 10 | Thư viện (A-13 đến A-33) | Trung bình-Cao-Trung bình | 7 | Có lỗ hổng đã biết (`npm audit`) | Quản lý lỗ hổng, nâng cấp (Protect, PR.IP-12) |
-| 11 | Mạng `itdesk_default` (A-03) | Trung bình-Trung bình-Cao | 7 | Lưu lượng nội bộ không mã hóa; chỉ khai thác được khi đã vào máy lab | Giữ không publish cổng 4000/5432 |
-| 12 | Tài khoản agent/employee (A-47, A-48) | Trung bình-Trung bình-Thấp | 5 | Thiệt hại giới hạn trong phạm vi vai trò | Chính sách mật khẩu, khóa tài khoản |
+| Hạng | Tài sản | Điểm | Nhóm biện pháp ưu tiên (chuyển sang Protect) |
+|---|---|---|---|
+| 1 | CSDL PostgreSQL và volume `pgdata` (A-06, A-31) | 9 | Quyền tối thiểu cho role DB, truy vấn tham số hóa, sao lưu định kỳ |
+| 2 | API Node.js: xác thực, phân quyền, nghiệp vụ (A-05) | 9 | Kiểm tra quyền theo vai trò, giới hạn tần suất, không lộ lỗi, WAF phía trước |
+| 3 | Khóa JWT, mật khẩu băm, tài khoản admin (A-40, D-06, A-36) | 8–9 | JWT hạn ngắn, chính sách mật khẩu, khóa tài khoản, bảo vệ file env |
+| 4 | Ticket mật và thông tin người dùng (D-02, D-05) | 8–9 | Kiểm soát truy cập theo đối tượng, ghi audit khi xem ticket mật |
+| 5 | Điểm vào Nginx và cổng 8080 (A-04, A-25) | 7–8 | Header bảo mật, CORS chặt, WAF/ModSecurity |
+| 6 | Audit log và log ứng dụng (D-09, D-10, A-33) | 7 | Bảo vệ toàn vẹn log, thu thập cho Detect |
+| 7 | Tệp đính kèm và volume uploads (D-08, A-32) | 7 | Kiểm tra loại tệp/dung lượng, tên ngẫu nhiên, không thực thi tệp tải lên |
+| 8 | Thư viện bên thứ ba (A-10…A-24) | 7 | Quản lý lỗ hổng, nâng cấp phiên bản (PR.IP-12) |
+| 9 | Hạ tầng: Docker và máy chạy lab (A-01, A-02) | 8 | Ngoài phạm vi vá của đồ án; nhóm cô lập lab, không công bố ra Internet |
