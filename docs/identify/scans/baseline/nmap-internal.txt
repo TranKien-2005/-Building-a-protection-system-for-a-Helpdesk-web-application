@@ -1,0 +1,42 @@
+# Nmap 7.98 scan initiated Sun Nov 15 03:02:04 2026 as: /usr/bin/nmap -sV -p 80,443,3000,4000,5432,8080 -oN - web api db
+Nmap scan report for web (172.19.0.4)
+Host is up (0.000041s latency).
+rDNS record for 172.19.0.4: itdesk-web-1.itdesk_default
+
+PORT     STATE  SERVICE        VERSION
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp closed ppp
+4000/tcp closed remoteanything
+5432/tcp closed postgresql
+8080/tcp open   http           nginx
+MAC Address: AA:A2:59:ED:82:23 (Unknown)
+
+Nmap scan report for api (172.19.0.3)
+Host is up (0.000052s latency).
+rDNS record for 172.19.0.3: itdesk-api-1.itdesk_default
+
+PORT     STATE  SERVICE    VERSION
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp closed ppp
+4000/tcp open   http       Node.js Express framework
+5432/tcp closed postgresql
+8080/tcp closed http-proxy
+MAC Address: E2:AE:CF:CB:FB:FB (Unknown)
+
+Nmap scan report for db (172.19.0.2)
+Host is up (0.000026s latency).
+rDNS record for 172.19.0.2: itdesk-db-1.itdesk_default
+
+PORT     STATE  SERVICE        VERSION
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp closed ppp
+4000/tcp closed remoteanything
+5432/tcp open   postgresql     PostgreSQL DB 9.6.0 or later
+8080/tcp closed http-proxy
+MAC Address: 5A:0E:3C:8F:AC:57 (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Sun Nov 15 03:02:12 2026 -- 3 IP addresses (3 hosts up) scanned in 7.98 seconds
