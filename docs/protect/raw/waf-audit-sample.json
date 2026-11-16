@@ -1,0 +1,281 @@
+{
+  "note": "Bản rút gọn từ /var/log/modsecurity/audit/audit.json (WAF On, paranoia 1, hardened). Đã bỏ body/headers/response; giữ các trường Detect/Fail2ban cần.",
+  "source": "docs/protect/raw/waf-on-hardened-detection.json (đối chiếu theo header X-Test-Id)",
+  "events": [
+    {
+      "case": "A-SQLI2",
+      "time_stamp": "Mon Nov 16 03:21:47 2026",
+      "unique_id": "179479930757.975917",
+      "client_ip": "172.18.0.1",
+      "method": "GET",
+      "uri": "/api/tickets?q=%27%20UNION%20SELECT%20NULL%2CNULL%2CNULL--",
+      "user_agent": "node",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 15,
+      "rules": [
+        {
+          "id": "942100",
+          "message": "SQL Injection Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf",
+          "line": "46"
+        },
+        {
+          "id": "942190",
+          "message": "Detects SQL code execution and information gathering attempts",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf",
+          "line": "206"
+        },
+        {
+          "id": "942360",
+          "message": "Detects concatenated basic SQL injection and SQLLFI attempts",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf",
+          "line": "480"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 15)"
+    },
+    {
+      "case": "A-XSS3",
+      "time_stamp": "Mon Nov 16 03:21:50 2026",
+      "unique_id": "179479931096.952518",
+      "client_ip": "172.18.0.1",
+      "method": "POST",
+      "uri": "/api/tickets/7e129ae8-803f-441f-bfed-5b9a555e59f6/comments",
+      "user_agent": "node",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 25,
+      "rules": [
+        {
+          "id": "941100",
+          "message": "XSS Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf",
+          "line": "83"
+        },
+        {
+          "id": "941120",
+          "message": "XSS Filter - Category 2: Event Handler Vector",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf",
+          "line": "153"
+        },
+        {
+          "id": "941160",
+          "message": "NoScript XSS InjectionChecker: HTML Injection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf",
+          "line": "253"
+        },
+        {
+          "id": "941180",
+          "message": "Node-Validator Deny List Keywords",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf",
+          "line": "312"
+        },
+        {
+          "id": "941390",
+          "message": "Javascript method detected",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf",
+          "line": "826"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 25)"
+    },
+    {
+      "case": "A-LFI2",
+      "time_stamp": "Mon Nov 16 03:21:53 2026",
+      "unique_id": "179479931371.977853",
+      "client_ip": "172.18.0.1",
+      "method": "GET",
+      "uri": "/api/tickets?q=..%2F..%2F..%2F..%2Fetc%2Fpasswd",
+      "user_agent": "node",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 30,
+      "rules": [
+        {
+          "id": "930100",
+          "message": "Path Traversal Attack (/../) or (/.../)",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf",
+          "line": "35"
+        },
+        {
+          "id": "930110",
+          "message": "Path Traversal Attack (/../) or (/.../)",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf",
+          "line": "73"
+        },
+        {
+          "id": "930110",
+          "message": "Path Traversal Attack (/../) or (/.../)",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf",
+          "line": "73"
+        },
+        {
+          "id": "930120",
+          "message": "OS File Access Attempt",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf",
+          "line": "104"
+        },
+        {
+          "id": "932160",
+          "message": "Remote Command Execution: Unix Shell Code Found",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf",
+          "line": "706"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 30)"
+    },
+    {
+      "case": "A-RCE2",
+      "time_stamp": "Mon Nov 16 03:21:54 2026",
+      "unique_id": "179479931494.742087",
+      "client_ip": "172.18.0.1",
+      "method": "POST",
+      "uri": "/api/tickets",
+      "user_agent": "node",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 20,
+      "rules": [
+        {
+          "id": "932235",
+          "message": "Remote Command Execution: Unix Command Injection (command without evasion)",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf",
+          "line": "186"
+        },
+        {
+          "id": "932130",
+          "message": "Remote Command Execution: Unix Shell Expression Found",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf",
+          "line": "297"
+        },
+        {
+          "id": "932260",
+          "message": "Remote Command Execution: Direct Unix Command Execution",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf",
+          "line": "567"
+        },
+        {
+          "id": "932380",
+          "message": "Remote Command Execution: Windows Command Injection",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf",
+          "line": "970"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 20)"
+    },
+    {
+      "case": "A-LOG4",
+      "time_stamp": "Mon Nov 16 03:21:55 2026",
+      "unique_id": "179479931539.676886",
+      "client_ip": "172.18.0.1",
+      "method": "GET",
+      "uri": "/api/health",
+      "user_agent": "node",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 5,
+      "rules": [
+        {
+          "id": "944150",
+          "message": "Potential Remote Command Execution: Log4j / Log4shell",
+          "severity": "2",
+          "file": "REQUEST-944-APPLICATION-ATTACK-JAVA.conf",
+          "line": "215"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 5)"
+    },
+    {
+      "case": "A-SCAN1",
+      "time_stamp": "Mon Nov 16 03:21:55 2026",
+      "unique_id": "179479931535.731457",
+      "client_ip": "172.18.0.1",
+      "method": "GET",
+      "uri": "/api/health",
+      "user_agent": "sqlmap/1.7.2#stable (https://sqlmap.org)",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 5,
+      "rules": [
+        {
+          "id": "913100",
+          "message": "Found User-Agent associated with security scanner",
+          "severity": "2",
+          "file": "REQUEST-913-SCANNER-DETECTION.conf",
+          "line": "38"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 5)"
+    },
+    {
+      "case": "A-FILE1",
+      "time_stamp": "Mon Nov 16 03:21:58 2026",
+      "unique_id": "179479931892.285211",
+      "client_ip": "172.18.0.1",
+      "method": "GET",
+      "uri": "/.env",
+      "user_agent": "node",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 5,
+      "rules": [
+        {
+          "id": "930130",
+          "message": "Restricted File Access Attempt",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf",
+          "line": "131"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 5)"
+    },
+    {
+      "case": "A-UPL1",
+      "time_stamp": "Mon Nov 16 03:22:00 2026",
+      "unique_id": "17947993200.292452",
+      "client_ip": "172.18.0.1",
+      "method": "POST",
+      "uri": "/api/tickets/7e129ae8-803f-441f-bfed-5b9a555e59f6/attachments",
+      "user_agent": "node",
+      "http_code": 403,
+      "is_interrupted": true,
+      "action": "deny",
+      "anomaly_score": 5,
+      "rules": [
+        {
+          "id": "933110",
+          "message": "PHP Injection Attack: PHP Script File Upload Found",
+          "severity": "2",
+          "file": "REQUEST-933-APPLICATION-ATTACK-PHP.conf",
+          "line": "96"
+        }
+      ],
+      "decision_rule": "Inbound Anomaly Score Exceeded (Total Score: 5)"
+    }
+  ]
+}

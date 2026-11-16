@@ -1,0 +1,337 @@
+{
+  "label": "waf-pl3-hardened",
+  "base": "http://localhost:8080",
+  "at": "2026-11-16T03:29:53.725Z",
+  "summary": {
+    "total": 26,
+    "passed": 17,
+    "falsePositives": 8,
+    "falsePositiveRate": "30.8%",
+    "employeeAdmin": {
+      "total": 16,
+      "falsePositives": 6
+    },
+    "agent": {
+      "total": 10,
+      "falsePositives": 2
+    },
+    "apiErrors": [
+      "L-DETAIL:400"
+    ]
+  },
+  "results": [
+    {
+      "id": "L-HOME",
+      "group": "employee-admin",
+      "desc": "Trang chủ giao diện",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "b87548dd-e1fa-4b95-8361-e2f0f3045326"
+    },
+    {
+      "id": "L-HEALTH",
+      "group": "employee-admin",
+      "desc": "GET /api/health",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "320e10b6-faca-4984-8f60-23042c9d6d1a"
+    },
+    {
+      "id": "L-LOGIN",
+      "group": "employee-admin",
+      "desc": "Đăng nhập hợp lệ",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "20565fcb-1a2f-4177-b3cc-d6ad4c8db8d2"
+    },
+    {
+      "id": "L-ME",
+      "group": "employee-admin",
+      "desc": "GET /api/auth/me",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "fd76ef3f-167a-4fbe-9085-872446d64fac"
+    },
+    {
+      "id": "L-LIST",
+      "group": "employee-admin",
+      "desc": "Danh sách ticket có phân trang + sắp xếp",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "c4af8188-2f2f-418e-a2c8-22e64da755d3"
+    },
+    {
+      "id": "L-SEARCH1",
+      "group": "employee-admin",
+      "desc": "Tìm kiếm tiếng Việt có dấu (\"máy in\")",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272"
+      ],
+      "anomalyScore": 10,
+      "testId": "d2280094-65e0-4396-ae05-1ce6daef74e0"
+    },
+    {
+      "id": "L-SEARCH2",
+      "group": "employee-admin",
+      "desc": "Tìm kiếm có dấu nháy đơn (\"it's\")",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "4a62f1cd-2272-435a-baa9-bceae277bc6b"
+    },
+    {
+      "id": "L-SEARCH3",
+      "group": "employee-admin",
+      "desc": "Tìm kiếm chuỗi \"select\"/\"drop\" trong câu thường",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "166d31bc-1f7c-4e45-abec-f46b7b37e35e"
+    },
+    {
+      "id": "L-CREATE",
+      "group": "employee-admin",
+      "desc": "Tạo ticket tiếng Việt",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272",
+        "942200",
+        "942460"
+      ],
+      "anomalyScore": 26,
+      "testId": "3e1a3b36-713b-4789-ab5f-b62a58b910dc"
+    },
+    {
+      "id": "L-CREATE2",
+      "group": "employee-admin",
+      "desc": "Tạo ticket có ký tự < > & \" ' ( ) ; trong mô tả",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272",
+        "941320",
+        "942131",
+        "942431",
+        "942460"
+      ],
+      "anomalyScore": 34,
+      "testId": "f6fae23b-6147-4a78-b9be-9f6697c55021"
+    },
+    {
+      "id": "L-DETAIL",
+      "group": "employee-admin",
+      "desc": "Xem chi tiết ticket",
+      "status": 400,
+      "falsePositive": false,
+      "pass": false,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "73f1a94e-e6e1-4f58-88b6-aabc34536bc2"
+    },
+    {
+      "id": "L-COMMENT",
+      "group": "employee-admin",
+      "desc": "Thêm bình luận thường",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272",
+        "942460"
+      ],
+      "anomalyScore": 13,
+      "testId": "e452855e-c962-4c37-a09c-d2f1c51a31bb"
+    },
+    {
+      "id": "L-UPLOAD",
+      "group": "employee-admin",
+      "desc": "Tải lên ảnh PNG hợp lệ",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272"
+      ],
+      "anomalyScore": 5,
+      "testId": "b63aa5e4-e00b-430d-a39e-ad8f7a30bc49"
+    },
+    {
+      "id": "L-UPLOAD2",
+      "group": "employee-admin",
+      "desc": "Tải lên tệp văn bản hợp lệ",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272"
+      ],
+      "anomalyScore": 5,
+      "testId": "7e801929-2768-41d9-b983-09f8001fdfc2"
+    },
+    {
+      "id": "L-ADMIN",
+      "group": "employee-admin",
+      "desc": "Admin xem danh sách người dùng",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "75623abb-4065-4458-aca4-e9f286bdea73"
+    },
+    {
+      "id": "L-DASH",
+      "group": "employee-admin",
+      "desc": "Dashboard",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "e872c264-67ff-4094-9d6c-835d3e3e7860"
+    },
+    {
+      "id": "AG-LOGIN",
+      "group": "agent",
+      "desc": "Agent đăng nhập",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "74c0f95c-9049-4a36-b951-1a156f32e909"
+    },
+    {
+      "id": "AG-ME",
+      "group": "agent",
+      "desc": "Agent xem hồ sơ (/auth/me)",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "a7df80cf-6c73-4764-86c2-d39f58832d8f"
+    },
+    {
+      "id": "AG-LIST",
+      "group": "agent",
+      "desc": "Agent xem danh sách ticket chưa giao (phòng ban/hàng đợi)",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "836400cc-d185-4eb8-bdbe-e0a7cad9fefa"
+    },
+    {
+      "id": "AG-DETAIL",
+      "group": "agent",
+      "desc": "Agent xem chi tiết ticket #513dc2b8-62b3-4326-a696-16449c6aaf06",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "ecb16eca-ccc0-4bc8-95e2-3ab202dd61f4"
+    },
+    {
+      "id": "AG-CLAIM",
+      "group": "agent",
+      "desc": "Agent nhận việc (gán cho chính mình)",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "1461c3ff-cac4-46ea-8741-8d33d5c6bfa9"
+    },
+    {
+      "id": "AG-STATUS",
+      "group": "agent",
+      "desc": "Agent đổi trạng thái sang in_progress",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "85b625e6-e358-4989-aad7-f8920535cbd0"
+    },
+    {
+      "id": "AG-NOTE",
+      "group": "agent",
+      "desc": "Agent bình luận nội bộ (isInternal=true, tiếng Việt, có ký tự đặc biệt)",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272",
+        "942120",
+        "942431",
+        "942460"
+      ],
+      "anomalyScore": 21,
+      "testId": "0e82a005-af5a-4dea-a8fc-379e0a021601"
+    },
+    {
+      "id": "AG-PUBLIC",
+      "group": "agent",
+      "desc": "Agent trả lời công khai cho người tạo ticket",
+      "status": 403,
+      "falsePositive": true,
+      "pass": false,
+      "ruleIds": [
+        "920272",
+        "942460"
+      ],
+      "anomalyScore": 13,
+      "testId": "4b98a766-f864-4a15-8343-29aa26c475a7"
+    },
+    {
+      "id": "AG-RESOLVE",
+      "group": "agent",
+      "desc": "Agent đổi trạng thái sang resolved",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "a884a711-952f-49c8-9d65-51c9041022b2"
+    },
+    {
+      "id": "AG-DASH",
+      "group": "agent",
+      "desc": "Agent xem dashboard",
+      "status": 200,
+      "falsePositive": false,
+      "pass": true,
+      "ruleIds": [],
+      "anomalyScore": null,
+      "testId": "876b4bbd-42cd-4057-b8ca-37aedebeea2c"
+    }
+  ]
+}

@@ -55,6 +55,16 @@ docker compose --env-file backend/.env.baseline down        # dừng, GIỮ dữ
 docker compose --env-file backend/.env.baseline down -v     # dừng và XÓA toàn bộ dữ liệu (volume)
 ```
 
+### Chế độ có WAF (tùy chọn)
+
+Thêm lớp Nginx + ModSecurity + OWASP CRS đứng trước web; cổng truy cập vẫn là http://localhost:8080. Dùng thêm file `docker-compose.waf.yml` (không có file này thì hệ thống chạy như cũ, không có WAF):
+
+```bash
+docker compose -f docker-compose.yml -f docker-compose.waf.yml --env-file backend/.env.hardened up -d
+```
+
+Cách đổi chế độ chặn/chỉ ghi log, mức paranoia, vị trí audit log, các trường JSON và cách chạy kiểm thử: xem [docs/protect/README.md](docs/protect/README.md).
+
 ## 4. Tài khoản demo (chỉ dùng trong lab)
 
 Mật khẩu mọi tài khoản là giá trị `SEED_PASSWORD` trong file env: **`Lab#Itdesk2026`** (cố định cho lab).

@@ -1,0 +1,21 @@
+{
+  "label": "waf-baseline-r2",
+  "base": "http://localhost:8080",
+  "at": "2026-11-16T03:32:02.997Z",
+  "health": {
+    "n": 50,
+    "meanMs": 36.91,
+    "medianMs": 31.39,
+    "p95Ms": 70.17,
+    "minMs": 15.63,
+    "maxMs": 90.77
+  },
+  "tickets": {
+    "n": 50,
+    "meanMs": 92.34,
+    "medianMs": 88.69,
+    "p95Ms": 158.39,
+    "minMs": 42.17,
+    "maxMs": 315.62
+  }
+}

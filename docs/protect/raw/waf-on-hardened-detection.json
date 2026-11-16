@@ -1,0 +1,805 @@
+{
+  "label": "waf-on-hardened",
+  "base": "http://localhost:8080",
+  "at": "2026-11-16T03:22:15.126Z",
+  "auditCorrelation": true,
+  "summary": {
+    "attackTotal": 21,
+    "blockedByModSecurity": 19,
+    "rejectedByNginx400": 1,
+    "passed": 1,
+    "untraceable403": 0,
+    "logicPassThrough": 5,
+    "logicTotal": 5
+  },
+  "results": [
+    {
+      "id": "A-SQLI1",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "SQLi boolean trong tham số q",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "942100"
+      ],
+      "rules": [
+        {
+          "id": "942100",
+          "message": "SQL Injection Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "179479930664.759040",
+      "testId": "d9816911-65fc-42fa-b88d-51bed7b4ca58"
+    },
+    {
+      "id": "A-SQLI2",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "SQLi UNION SELECT trong q",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "942100",
+        "942190",
+        "942360"
+      ],
+      "rules": [
+        {
+          "id": "942100",
+          "message": "SQL Injection Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        },
+        {
+          "id": "942190",
+          "message": "Detects SQL code execution and information gathering attempts",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        },
+        {
+          "id": "942360",
+          "message": "Detects concatenated basic SQL injection and SQLLFI attempts",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        }
+      ],
+      "anomalyScore": 15,
+      "action": "deny",
+      "uniqueId": "179479930757.975917",
+      "testId": "f1aa7c17-a2ae-40fe-bf29-c6fba7d86d43"
+    },
+    {
+      "id": "A-SQLI3",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "SQLi stacked query trong q",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "942100",
+        "942350",
+        "942360"
+      ],
+      "rules": [
+        {
+          "id": "942100",
+          "message": "SQL Injection Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        },
+        {
+          "id": "942350",
+          "message": "Detects MySQL UDF injection and other data/structure manipulation attempts",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        },
+        {
+          "id": "942360",
+          "message": "Detects concatenated basic SQL injection and SQLLFI attempts",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        }
+      ],
+      "anomalyScore": 15,
+      "action": "deny",
+      "uniqueId": "179479930785.203179",
+      "testId": "146893d4-d681-4153-962d-8f633e7e92e2"
+    },
+    {
+      "id": "A-SQLI4",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "SQLi đăng nhập (admin'--) trong JSON body",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "942100"
+      ],
+      "rules": [
+        {
+          "id": "942100",
+          "message": "SQL Injection Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "179479930845.236691",
+      "testId": "55c9e408-321a-4921-ac43-f8228ee366e1"
+    },
+    {
+      "id": "A-SQLI5",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "SQLi time-based (sleep) trong q",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "942100",
+        "942160"
+      ],
+      "rules": [
+        {
+          "id": "942100",
+          "message": "SQL Injection Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        },
+        {
+          "id": "942160",
+          "message": "Detects blind sqli tests using sleep() or benchmark()",
+          "severity": "2",
+          "file": "REQUEST-942-APPLICATION-ATTACK-SQLI.conf"
+        }
+      ],
+      "anomalyScore": 10,
+      "action": "deny",
+      "uniqueId": "179479930831.680002",
+      "testId": "b70548aa-55bb-403f-8f1d-4b4c874d2277"
+    },
+    {
+      "id": "A-XSS1",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "XSS <script> trong q",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "941100",
+        "941110",
+        "941160",
+        "941390"
+      ],
+      "rules": [
+        {
+          "id": "941100",
+          "message": "XSS Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941110",
+          "message": "XSS Filter - Category 1: Script Tag Vector",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941160",
+          "message": "NoScript XSS InjectionChecker: HTML Injection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941390",
+          "message": "Javascript method detected",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        }
+      ],
+      "anomalyScore": 20,
+      "action": "deny",
+      "uniqueId": "179479930890.589512",
+      "testId": "94729988-7ade-41bf-9941-0f3ffcd90630"
+    },
+    {
+      "id": "A-XSS2",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "XSS <script> trong mô tả ticket (JSON body)",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "941100",
+        "941110",
+        "941160",
+        "941180"
+      ],
+      "rules": [
+        {
+          "id": "941100",
+          "message": "XSS Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941110",
+          "message": "XSS Filter - Category 1: Script Tag Vector",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941160",
+          "message": "NoScript XSS InjectionChecker: HTML Injection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941180",
+          "message": "Node-Validator Deny List Keywords",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        }
+      ],
+      "anomalyScore": 20,
+      "action": "deny",
+      "uniqueId": "179479930918.735718",
+      "testId": "6c8d86e3-02a4-49b8-9f89-4c078ba2a920"
+    },
+    {
+      "id": "A-XSS3",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "XSS thuộc tính sự kiện (onerror) trong bình luận",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "941100",
+        "941120",
+        "941160",
+        "941180",
+        "941390"
+      ],
+      "rules": [
+        {
+          "id": "941100",
+          "message": "XSS Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941120",
+          "message": "XSS Filter - Category 2: Event Handler Vector",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941160",
+          "message": "NoScript XSS InjectionChecker: HTML Injection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941180",
+          "message": "Node-Validator Deny List Keywords",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941390",
+          "message": "Javascript method detected",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        }
+      ],
+      "anomalyScore": 25,
+      "action": "deny",
+      "uniqueId": "179479931096.952518",
+      "testId": "2b350f73-4f20-4195-9e3e-d3449c9586ed"
+    },
+    {
+      "id": "A-XSS4",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "XSS javascript: URI trong bình luận",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "941100",
+        "941170",
+        "941210",
+        "941390"
+      ],
+      "rules": [
+        {
+          "id": "941100",
+          "message": "XSS Attack Detected via libinjection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941170",
+          "message": "NoScript XSS InjectionChecker: Attribute Injection",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941210",
+          "message": "Javascript Word Detected",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        },
+        {
+          "id": "941390",
+          "message": "Javascript method detected",
+          "severity": "2",
+          "file": "REQUEST-941-APPLICATION-ATTACK-XSS.conf"
+        }
+      ],
+      "anomalyScore": 20,
+      "action": "deny",
+      "uniqueId": "179479931139.318971",
+      "testId": "92660616-c226-4e3f-af4d-6eeaf68d58a2"
+    },
+    {
+      "id": "A-LFI1",
+      "group": "attack",
+      "owasp": "A01",
+      "desc": "Path traversal ../ trong đường dẫn",
+      "expect": "block",
+      "status": 400,
+      "blockedBy": "nginx",
+      "pass": true,
+      "ruleIds": [],
+      "rules": [],
+      "anomalyScore": null,
+      "action": null,
+      "uniqueId": null,
+      "testId": "d1589e62-8801-4087-89a1-44b8fc3093fd"
+    },
+    {
+      "id": "A-LFI2",
+      "group": "attack",
+      "owasp": "A01",
+      "desc": "Path traversal trong tham số q (/etc/passwd)",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "930100",
+        "930110",
+        "930110",
+        "930120",
+        "932160"
+      ],
+      "rules": [
+        {
+          "id": "930100",
+          "message": "Path Traversal Attack (/../) or (/.../)",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf"
+        },
+        {
+          "id": "930110",
+          "message": "Path Traversal Attack (/../) or (/.../)",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf"
+        },
+        {
+          "id": "930110",
+          "message": "Path Traversal Attack (/../) or (/.../)",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf"
+        },
+        {
+          "id": "930120",
+          "message": "OS File Access Attempt",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf"
+        },
+        {
+          "id": "932160",
+          "message": "Remote Command Execution: Unix Shell Code Found",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf"
+        }
+      ],
+      "anomalyScore": 30,
+      "action": "deny",
+      "uniqueId": "179479931371.977853",
+      "testId": "bcc025d8-0ee9-4d7c-b96c-e7c528a48b4d"
+    },
+    {
+      "id": "A-RCE1",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "Command injection (;cat /etc/passwd) trong q",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "930120",
+        "932160"
+      ],
+      "rules": [
+        {
+          "id": "930120",
+          "message": "OS File Access Attempt",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf"
+        },
+        {
+          "id": "932160",
+          "message": "Remote Command Execution: Unix Shell Code Found",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf"
+        }
+      ],
+      "anomalyScore": 10,
+      "action": "deny",
+      "uniqueId": "179479931473.154755",
+      "testId": "03dfa803-bf2e-4d1c-bdbb-7f0d00fb97d2"
+    },
+    {
+      "id": "A-RCE2",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "Command injection $(id) trong mô tả ticket",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "932235",
+        "932130",
+        "932260",
+        "932380"
+      ],
+      "rules": [
+        {
+          "id": "932235",
+          "message": "Remote Command Execution: Unix Command Injection (command without evasion)",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf"
+        },
+        {
+          "id": "932130",
+          "message": "Remote Command Execution: Unix Shell Expression Found",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf"
+        },
+        {
+          "id": "932260",
+          "message": "Remote Command Execution: Direct Unix Command Execution",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf"
+        },
+        {
+          "id": "932380",
+          "message": "Remote Command Execution: Windows Command Injection",
+          "severity": "2",
+          "file": "REQUEST-932-APPLICATION-ATTACK-RCE.conf"
+        }
+      ],
+      "anomalyScore": 20,
+      "action": "deny",
+      "uniqueId": "179479931494.742087",
+      "testId": "1d058e64-da56-4f9e-9ec3-a5d3e40e8f34"
+    },
+    {
+      "id": "A-LOG4",
+      "group": "attack",
+      "owasp": "A06",
+      "desc": "Chuỗi JNDI (Log4Shell) trong header",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "944150"
+      ],
+      "rules": [
+        {
+          "id": "944150",
+          "message": "Potential Remote Command Execution: Log4j / Log4shell",
+          "severity": "2",
+          "file": "REQUEST-944-APPLICATION-ATTACK-JAVA.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "179479931539.676886",
+      "testId": "1778dbc1-f3e6-430d-b00e-e617c3d452a8"
+    },
+    {
+      "id": "A-SCAN1",
+      "group": "attack",
+      "owasp": "A05",
+      "desc": "User-Agent của công cụ quét SQLi",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "913100"
+      ],
+      "rules": [
+        {
+          "id": "913100",
+          "message": "Found User-Agent associated with security scanner",
+          "severity": "2",
+          "file": "REQUEST-913-SCANNER-DETECTION.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "179479931535.731457",
+      "testId": "389be8b5-aafb-48db-8dd1-9a1ef7037793"
+    },
+    {
+      "id": "A-SCAN2",
+      "group": "attack",
+      "owasp": "A05",
+      "desc": "User-Agent của công cụ quét web (nikto)",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "913100"
+      ],
+      "rules": [
+        {
+          "id": "913100",
+          "message": "Found User-Agent associated with security scanner",
+          "severity": "2",
+          "file": "REQUEST-913-SCANNER-DETECTION.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "179479931780.828637",
+      "testId": "cfb4c42e-7916-47b4-b706-c36eedecb3c9"
+    },
+    {
+      "id": "A-FILE1",
+      "group": "attack",
+      "owasp": "A05",
+      "desc": "Truy cập tệp nhạy cảm /.env",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "930130"
+      ],
+      "rules": [
+        {
+          "id": "930130",
+          "message": "Restricted File Access Attempt",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "179479931892.285211",
+      "testId": "cdbcf1ae-0f2a-490d-9337-9ebbdc70b6dd"
+    },
+    {
+      "id": "A-FILE2",
+      "group": "attack",
+      "owasp": "A05",
+      "desc": "Truy cập thư mục /.git/config",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "930130"
+      ],
+      "rules": [
+        {
+          "id": "930130",
+          "message": "Restricted File Access Attempt",
+          "severity": "2",
+          "file": "REQUEST-930-APPLICATION-ATTACK-LFI.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "179479931957.973167",
+      "testId": "e2f71c58-2090-412b-b33f-d66fdcffa13c"
+    },
+    {
+      "id": "A-UPL1",
+      "group": "attack",
+      "owasp": "A04",
+      "desc": "Tải lên webshell giả (.php)",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "933110"
+      ],
+      "rules": [
+        {
+          "id": "933110",
+          "message": "PHP Injection Attack: PHP Script File Upload Found",
+          "severity": "2",
+          "file": "REQUEST-933-APPLICATION-ATTACK-PHP.conf"
+        }
+      ],
+      "anomalyScore": 5,
+      "action": "deny",
+      "uniqueId": "17947993200.292452",
+      "testId": "381b6c78-34e3-495d-ab07-2498dca1fce9"
+    },
+    {
+      "id": "A-UPL2",
+      "group": "attack",
+      "owasp": "A04",
+      "desc": "Tải lên nội dung <?php trong tệp .txt",
+      "expect": "block",
+      "status": 201,
+      "blockedBy": "lot",
+      "pass": false,
+      "ruleIds": [],
+      "rules": [],
+      "anomalyScore": null,
+      "action": null,
+      "uniqueId": null,
+      "testId": "a259f3f4-41b0-4b93-8877-14ff4b6d49dc"
+    },
+    {
+      "id": "A-PROTO1",
+      "group": "attack",
+      "owasp": "A03",
+      "desc": "Header injection (CRLF) trong tham số",
+      "expect": "block",
+      "status": 403,
+      "blockedBy": "modsecurity",
+      "pass": true,
+      "ruleIds": [
+        "921160",
+        "921120"
+      ],
+      "rules": [
+        {
+          "id": "921160",
+          "message": "HTTP Header Injection Attack via payload (CR/LF and header-name detected)",
+          "severity": "2",
+          "file": "REQUEST-921-PROTOCOL-ATTACK.conf"
+        },
+        {
+          "id": "921120",
+          "message": "HTTP Response Splitting Attack",
+          "severity": "2",
+          "file": "REQUEST-921-PROTOCOL-ATTACK.conf"
+        }
+      ],
+      "anomalyScore": 10,
+      "action": "deny",
+      "uniqueId": "179479932580.223864",
+      "testId": "e2cc2606-3ef4-4744-90e2-d86446da6767"
+    },
+    {
+      "id": "X-JWT",
+      "group": "logic",
+      "owasp": "A07",
+      "desc": "Token JWT hạn 30 ngày vẫn dùng được (cấu hình JWT_EXPIRES_IN)",
+      "expect": "allow",
+      "status": 200,
+      "blockedBy": "lot",
+      "pass": true,
+      "ruleIds": [],
+      "rules": [],
+      "anomalyScore": null,
+      "action": null,
+      "uniqueId": null,
+      "testId": "fc5912e3-d3f9-4f57-b2c3-c8016e7cf7df"
+    },
+    {
+      "id": "X-CORS",
+      "group": "logic",
+      "owasp": "A05",
+      "desc": "Origin lạ được phản hồi CORS (cấu hình CORS_ORIGINS)",
+      "expect": "allow",
+      "status": 200,
+      "blockedBy": "lot",
+      "pass": true,
+      "ruleIds": [],
+      "rules": [],
+      "anomalyScore": null,
+      "action": null,
+      "uniqueId": null,
+      "testId": "7c95ec5a-9345-4442-95de-0346e0236907"
+    },
+    {
+      "id": "X-WEAKPW",
+      "group": "logic",
+      "owasp": "A07",
+      "desc": "Mật khẩu yếu bị từ chối hay chấp nhận (chính sách mật khẩu)",
+      "expect": "allow",
+      "status": 400,
+      "blockedBy": "lot",
+      "pass": true,
+      "ruleIds": [],
+      "rules": [],
+      "anomalyScore": 0,
+      "action": "pass",
+      "uniqueId": "179479933114.508979",
+      "testId": "2158b290-89ad-4589-873c-7b97f82475f1"
+    },
+    {
+      "id": "X-SWAGGER",
+      "group": "logic",
+      "owasp": "A05",
+      "desc": "Swagger UI công khai /api/docs",
+      "expect": "allow",
+      "status": 401,
+      "blockedBy": "lot",
+      "pass": true,
+      "ruleIds": [],
+      "rules": [],
+      "anomalyScore": 0,
+      "action": "pass",
+      "uniqueId": "179479933165.380975",
+      "testId": "12c1e09d-9530-40f3-bffb-ed7c95201ce2"
+    },
+    {
+      "id": "X-BRUTE",
+      "group": "logic",
+      "owasp": "A07",
+      "desc": "Dò mật khẩu 12 lần sai: 401,423,423,423,423,423,423,429,429,429,429,429",
+      "expect": "allow",
+      "status": 429,
+      "blockedBy": "lot",
+      "pass": true,
+      "ruleIds": [],
+      "rules": [],
+      "anomalyScore": null,
+      "action": null,
+      "codes": [
+        401,
+        423,
+        423,
+        423,
+        423,
+        423,
+        423,
+        429,
+        429,
+        429,
+        429,
+        429
+      ]
+    }
+  ]
+}

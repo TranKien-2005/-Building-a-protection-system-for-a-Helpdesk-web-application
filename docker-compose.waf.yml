@@ -1,0 +1,68 @@
+# Lớp WAF (Nginx + ModSecurity + OWASP CRS) đặt trước web. GĐ3a - PROTECT (PR.IP-1, PR.DS-2, PR.PT-4).
+# Chỉ là file bổ sung: chạy như cũ (không có file này) thì hệ thống KHÔNG có WAF.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.waf.yml --env-file backend/.env.baseline up -d
+#   docker compose -f docker-compose.yml -f docker-compose.waf.yml --env-file backend/.env.hardened up -d
+#
+# Cổng truy cập không đổi (http://localhost:8080) nhưng giờ do WAF giữ; web chỉ còn trong mạng Docker.
+# Đổi cổng WAF: đặt WEB_PORT (ví dụ WEB_PORT=8081) trong shell hoặc file env.
+# Chuyển On <-> DetectionOnly: đặt WAF_RULE_ENGINE=DetectionOnly rồi `up -d waf`.
+# Nâng paranoia: đặt WAF_PARANOIA=2 rồi `up -d waf`.
+name: itdesk
+
+services:
+  waf:
+    # Ghim theo digest (tag "nginx-alpine" của owasp/modsecurity-crs: nginx 1.30.6 + CRS 4.x)
+    image: owasp/modsecurity-crs:nginx-alpine@sha256:b8d5bbf88c643800e31b248993858c335e4907ba0ee473d0c81c5726fb2c1bdc
+    restart: unless-stopped
+    depends_on:
+      web:
+        condition: service_healthy
+    ports:
+      - '${WEB_PORT:-8080}:8080'
+    environment:
+      BACKEND: http://web:8080
+      SERVER_NAME: itdesk-waf
+      SERVER_TOKENS: 'off'
+      # On = chặn; DetectionOnly = chỉ ghi log
+      MODSEC_RULE_ENGINE: ${WAF_RULE_ENGINE:-On}
+      # Mức paranoia 1 (ít chặn nhầm nhất); nâng lên 2 bằng WAF_PARANOIA=2
+      BLOCKING_PARANOIA: ${WAF_PARANOIA:-1}
+      DETECTION_PARANOIA: ${WAF_PARANOIA:-1}
+      # Phương thức HTTP cho phép (luật 911100). Ứng dụng dùng PATCH để nhận việc/đổi trạng thái ticket; không dùng PUT/DELETE
+      ALLOWED_METHODS: GET HEAD POST PATCH OPTIONS
+      # Ngưỡng điểm bất thường của CRS (giữ mặc định của image)
+      ANOMALY_INBOUND: '5'
+      ANOMALY_OUTBOUND: '4'
+      # Cho phép tệp tải lên đến 25 MB như Nginx của web (api tự giới hạn 5/20 MB)
+      MODSEC_REQ_BODY_LIMIT: '26214400'
+      MODSEC_REQ_BODY_NOFILES_LIMIT: '1048576'
+      # Audit log JSON ghi vào volume để Detect (GĐ4) và Fail2ban (GĐ5) đọc
+      # (thư mục audit/ thuộc user nginx; access/error log của Nginx giữ mặc định: stdout -> docker logs)
+      MODSEC_AUDIT_ENGINE: RelevantOnly
+      MODSEC_AUDIT_LOG_FORMAT: JSON
+      MODSEC_AUDIT_LOG_TYPE: Serial
+      MODSEC_AUDIT_LOG: /var/log/modsecurity/audit/audit.json
+      MODSEC_AUDIT_LOG_PARTS: ABIJDEFHZ
+      # IP thật của client: chuyển tiếp qua X-Real-IP / X-Forwarded-For
+      REAL_IP_HEADER: X-Real-IP
+      REAL_IP_PROXY_HEADER: X-Real-IP
+    volumes:
+      - waf_logs:/var/log/modsecurity
+      - ./docker/waf/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:/etc/modsecurity.d/owasp-crs/rules/REQUEST-900-EXCLUSION-RULES-BEFORE-CRS.conf:ro
+      - ./docker/waf/rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf:/etc/modsecurity.d/owasp-crs/rules/RESPONSE-999-EXCLUSION-RULES-AFTER-CRS.conf:ro
+
+  web:
+    # Gỡ cổng công khai: chỉ truy cập được qua WAF
+    ports: !reset []
+    expose:
+      - '8080'
+
+  api:
+    # Thêm 1 lớp proxy (WAF -> web -> api) nên api tin 2 lớp để lấy đúng IP client
+    environment:
+      TRUST_PROXY: '2'
+
+volumes:
+  waf_logs:
+    name: itdesk_waf_logs
