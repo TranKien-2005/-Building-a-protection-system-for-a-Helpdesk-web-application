@@ -55,6 +55,8 @@ docker compose --env-file backend/.env.baseline down        # dừng, GIỮ dữ
 docker compose --env-file backend/.env.baseline down -v     # dừng và XÓA toàn bộ dữ liệu (volume)
 ```
 
+> **Từ GĐ3b:** các tệp env cần thêm `APP_DB_PASSWORD` và `BACKUP_DB_PASSWORD` (vai trò PostgreSQL quyền tối thiểu; mẫu ở `.env.example`), nếu thiếu `docker compose` báo lỗi. Biến `WEB_BIND` chọn giao diện mạng của cổng công khai (`127.0.0.1` ở hardened). Chi tiết: [docs/protect/README.md](docs/protect/README.md).
+
 ### Chế độ có WAF (tùy chọn)
 
 Thêm lớp Nginx + ModSecurity + OWASP CRS đứng trước web; cổng truy cập vẫn là http://localhost:8080. Dùng thêm file `docker-compose.waf.yml` (không có file này thì hệ thống chạy như cũ, không có WAF):

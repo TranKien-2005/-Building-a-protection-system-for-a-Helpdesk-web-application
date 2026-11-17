@@ -7,7 +7,7 @@ import { audit } from './auditService.js';
 
 const USER_SELECT = `
   SELECT u.id, u.email, u.full_name, u.role, u.is_active, u.locked_until, u.failed_login_count,
-         u.last_login_at, u.created_at, u.department_id, d.name AS department_name,
+         u.last_login_at, u.created_at, u.token_version, u.department_id, d.name AS department_name,
          (u.locked_until IS NOT NULL AND u.locked_until > now()) AS is_locked
   FROM users u LEFT JOIN departments d ON d.id = u.department_id`;
 
@@ -31,7 +31,11 @@ const toAdminUser = (r) => ({
 
 export async function getUserById(id) {
   const { rows } = await query(`${USER_SELECT} WHERE u.id = $1`, [id]);
-  return rows[0] ? toUser(rows[0]) : null;
+  if (!rows[0]) return null;
+  const user = toUser(rows[0]);
+  // Không đưa vào JSON trả về client; chỉ dùng để so khớp claim tv của JWT
+  Object.defineProperty(user, 'tokenVersion', { value: rows[0].token_version, enumerable: false });
+  return user;
 }
 
 export const hashPassword = (plain) => bcrypt.hash(plain, config.bcryptRounds);

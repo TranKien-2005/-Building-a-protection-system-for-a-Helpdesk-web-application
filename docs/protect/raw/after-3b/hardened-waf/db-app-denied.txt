@@ -1,0 +1,12 @@
+>>> delete from audit_logs
+ERROR:  permission denied for table audit_logs
+>>> update audit_logs set action='x'
+ERROR:  permission denied for table audit_logs
+>>> create table ke_tan_cong (i int)
+ERROR:  permission denied for schema public
+LINE 1: create table ke_tan_cong (i int)
+                     ^
+>>> drop table users
+ERROR:  must be owner of table users
+>>> select * from schema_migrations
+ERROR:  permission denied for table schema_migrations

@@ -33,10 +33,32 @@ function parseTrustProxy(v) {
 const jwtSecret = required('JWT_SECRET');
 if (jwtSecret.length < 32) throw new Error('JWT_SECRET phải dài tối thiểu 32 ký tự.');
 
+// Chốt chặn an toàn ở NODE_ENV=production (PR.IP-1): từ chối khởi động với cấu hình yếu thay vì chạy
+// âm thầm. Baseline dùng NODE_ENV=development nên không bị ảnh hưởng.
+const WEAK_SECRET = /(baseline|changeme|change-me|secret|password|example|default|\blab\b|test|dev)/i;
+if (str('NODE_ENV', 'development') === 'production') {
+  const problems = [];
+  if (WEAK_SECRET.test(jwtSecret) || new Set(jwtSecret).size < 16)
+    problems.push('JWT_SECRET yếu (chứa từ mẫu như "secret/lab/test" hoặc ít hơn 16 ký tự khác nhau)');
+  if (bool('VERBOSE_ERRORS', false)) problems.push('VERBOSE_ERRORS=true làm lộ stack trace');
+  if (list('CORS_ORIGINS', '').includes('*')) problems.push('CORS_ORIGINS=* cho phép mọi origin');
+  if (problems.length)
+    throw new Error(`Từ chối khởi động ở NODE_ENV=production: ${problems.join('; ')}.`);
+}
+
 export const config = {
   env: str('NODE_ENV', 'development'),
   port: int('PORT', 4000),
   databaseUrl: required('DATABASE_URL'),
+  // Kết nối ĐẶC QUYỀN (vai trò bootstrap/chủ sở hữu) chỉ dành cho migrate, seed và tạo vai trò lúc khởi tạo.
+  // Tiến trình máy chủ api không được nhận biến này (docker-entrypoint.sh gỡ trước khi chạy server).
+  // Không đặt = dùng chung DATABASE_URL (phát triển/test).
+  migrateDatabaseUrl: str('MIGRATE_DATABASE_URL', undefined),
+  // Vai trò quyền tối thiểu do roles.js tạo; chỉ tạo khi có mật khẩu (xem docs/protect/README.md)
+  appDb: env.APP_DB_PASSWORD ? { user: str('APP_DB_USER', 'itdesk_app'), password: env.APP_DB_PASSWORD } : null,
+  backupDb: env.BACKUP_DB_PASSWORD
+    ? { user: str('BACKUP_DB_USER', 'itdesk_backup'), password: env.BACKUP_DB_PASSWORD }
+    : null,
   jwt: { secret: jwtSecret, expiresIn: str('JWT_EXPIRES_IN', '30m') },
   corsOrigins: list('CORS_ORIGINS', 'http://localhost:5173'),
   trustProxy: parseTrustProxy(env.TRUST_PROXY),
@@ -55,6 +77,11 @@ export const config = {
   },
   bcryptRounds: int('BCRYPT_ROUNDS', 12),
   resetTokenMinutes: int('RESET_TOKEN_MINUTES', 30),
+  // Email giả chỉ ghi log. Liên kết chứa token đặt lại mật khẩu chỉ được ghi khi bật cờ này (baseline/demo);
+  // hardened tắt để người đọc log (Detect/Fail2ban) không dùng được token.
+  mailMockLogLink: bool('MAIL_MOCK_LOG_LINK', false),
+  // Tối đa số yêu cầu quên mật khẩu cho cùng một email trong 15 phút
+  forgotPerEmailMax: int('FORGOT_PER_EMAIL_MAX', 3),
   frontendUrl: str('FRONTEND_URL', 'http://localhost:5173'),
   verboseErrors: bool('VERBOSE_ERRORS', false),
   enableSwagger: bool('ENABLE_SWAGGER', false),

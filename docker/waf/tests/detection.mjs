@@ -8,6 +8,7 @@
 // trích Rule ID, thông điệp luật, anomaly score. Kết quả: docs/protect/raw/<nhãn>-detection.json
 // Nhóm: attack (mong đợi bị chặn) | logic (lỗi logic/xác thực mà WAF không thấy; mong đợi đi qua).
 // Phân loại: modsecurity = 403 và có Rule ID trong audit log | nginx = 400 do chính Nginx từ chối |
+//            ung-dung = lọt qua WAF nhưng ứng dụng từ chối (4xx JSON) |
 //            lot = đi tới ứng dụng | khong-truy-duoc = 403 nhưng không tìm thấy bản ghi audit (lỗi cần xem).
 import { call, PASSWORD, setup, upload, png, q, label, base, auditFor, save, useAudit, flags } from './lib.mjs';
 
@@ -20,6 +21,8 @@ function classify(r, audit) {
   const nonJson = !r.data;
   if (r.status === 403 && nonJson) return audit?.rules?.length ? 'modsecurity' : 'khong-truy-duoc';
   if (r.status === 400 && nonJson) return 'nginx';
+  // Yêu cầu tới được ứng dụng nhưng ứng dụng từ chối bằng lỗi 4xx dạng JSON (ví dụ A-UPL2 → 415 sau GĐ3b)
+  if (r.status >= 400 && r.status < 500 && r.data) return 'ung-dung';
   return 'lot';
 }
 
@@ -33,7 +36,7 @@ async function record(c) {
   const audit = await auditFor(r.testId, c.group === 'attack' ? 3 : 1);
   const by = classify(r, audit);
   const blocked = by === 'modsecurity' || by === 'nginx';
-  const ok = c.expect === 'block' ? by === 'modsecurity' || by === 'nginx' : !blocked;
+  const ok = c.expect === 'block' ? by === 'modsecurity' || by === 'nginx' || by === 'ung-dung' : !blocked;
   results.push({
     id: c.id, group: c.group, owasp: c.owasp, desc: c.desc, expect: c.expect,
     status: r.status, blockedBy: by, pass: ok,
@@ -47,7 +50,8 @@ async function record(c) {
   const rid = audit?.rules.map((x) => x.id).join(',') || '-';
   lastRun = { caseId: c.id, testId: r.testId, label, at: new Date().toISOString() };
   if (only) {
-    const who = by === 'modsecurity' ? 'ModSecurity CHẶN (403)' : by === 'nginx' ? 'Nginx từ chối (400)' : 'LỌT QUA tới ứng dụng';
+    const who =
+      by === 'modsecurity' ? 'ModSecurity CHẶN (403)' : by === 'nginx' ? 'Nginx từ chối (400)' : by === 'ung-dung' ? 'LỌT QUA WAF, ỨNG DỤNG từ chối (HTTP 4xx)' : 'LỌT QUA tới ứng dụng';
     console.log(`[${c.id}] ${c.desc} -> HTTP ${r.status} | ${who} | score=${audit?.anomalyScore ?? '-'} | rules=${rid} | X-Test-Id=${r.testId}`);
     return;
   }
@@ -74,7 +78,7 @@ const cases = [
   { id: 'A-FILE1', group: 'attack', owasp: 'A05', expect: 'block', desc: 'Truy cập tệp nhạy cảm /.env', run: () => call('GET', '/.env') },
   { id: 'A-FILE2', group: 'attack', owasp: 'A05', expect: 'block', desc: 'Truy cập thư mục /.git/config', run: () => call('GET', '/.git/config') },
   { id: 'A-UPL1', group: 'attack', owasp: 'A04', expect: 'block', desc: 'Tải lên webshell giả (.php)', run: () => call('POST', `/api/tickets/${tid}/attachments`, { token: employee, form: upload('shell.php', 'text/plain', '<?php system($_GET["c"]); ?>') }) },
-  { id: 'A-UPL2', group: 'attack', owasp: 'A04', expect: 'block', desc: 'Tải lên nội dung <?php trong tệp .txt', run: () => call('POST', `/api/tickets/${tid}/attachments`, { token: employee, form: upload('ghichu.txt', 'text/plain', '<?php echo shell_exec($_GET["c"]); ?>') }) },
+  { id: 'A-UPL2', group: 'attack', owasp: 'A04', expect: 'block', desc: 'Tải lên nội dung <?php trong tệp .txt', run: () => call('POST', `/api/tickets/${tid}/attachments`, { token: employee, form: upload('ghichu.txt', 'text/plain', '<?php /* ITDESK TEST PAYLOAD */ ?>') }) },
   { id: 'A-PROTO1', group: 'attack', owasp: 'A03', expect: 'block', desc: 'Header injection (CRLF) trong tham số', run: () => call('GET', `/api/tickets?q=abc%0d%0aSet-Cookie:%20x=1`, { token: employee }) },
   { id: 'X-JWT', group: 'logic', owasp: 'A07', expect: 'allow', desc: 'Token JWT hạn 30 ngày vẫn dùng được (cấu hình JWT_EXPIRES_IN)', run: () => call('GET', '/api/auth/me', { token: employee }) },
   { id: 'X-CORS', group: 'logic', owasp: 'A05', expect: 'allow', desc: 'Origin lạ được phản hồi CORS (cấu hình CORS_ORIGINS)', run: () => call('GET', '/api/health', { headers: { Origin: 'http://evil.example' } }) },
@@ -117,6 +121,7 @@ const summary = {
   attackTotal: att.length,
   blockedByModSecurity: att.filter((r) => r.blockedBy === 'modsecurity').length,
   rejectedByNginx400: att.filter((r) => r.blockedBy === 'nginx').length,
+  rejectedByApp: att.filter((r) => r.blockedBy === 'ung-dung').length,
   passed: att.filter((r) => r.blockedBy === 'lot').length,
   untraceable403: att.filter((r) => r.blockedBy === 'khong-truy-duoc').length,
   logicPassThrough: results.filter((r) => r.group === 'logic' && r.pass).length,

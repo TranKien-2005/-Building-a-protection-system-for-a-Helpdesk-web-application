@@ -12,4 +12,6 @@ if [ "${AUTO_SEED:-true}" = "true" ]; then
   node src/db/seed.js
 fi
 
-exec node src/index.js
+# Server chạy bằng vai trò DB quyền tối thiểu (DATABASE_URL). Kết nối bootstrap (MIGRATE_DATABASE_URL) chỉ dùng cho
+# migrate/seed ở trên và được GỠ khỏi môi trường của tiến trình server, để lỗi ở tầng ứng dụng không lấy được nó.
+exec env -u MIGRATE_DATABASE_URL node src/index.js

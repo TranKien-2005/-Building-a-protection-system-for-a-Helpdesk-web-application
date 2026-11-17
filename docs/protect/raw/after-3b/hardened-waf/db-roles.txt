@@ -1,0 +1,7 @@
+    rolname    | rolsuper | rolcreatedb | rolcreaterole | rolreplication 
+---------------+----------+-------------+---------------+----------------
+ itdesk        | t        | t           | t             | t
+ itdesk_app    | f        | f           | f             | f
+ itdesk_backup | f        | f           | f             | f
+(3 rows)
+

@@ -2,7 +2,7 @@
 
 **NIST CSF 1.1:** PR.IP-1 (cấu hình nền tảng bảo mật), PR.PT-4 (bảo vệ mạng truyền thông); liên quan DE.CM-1 (log WAF làm đầu vào cho Detect). Đầu vào: sổ rủi ro GĐ2 (`docs/identify/risk-register.md`: R-01, R-04, R-07, R-08, R-10, R-11).
 
-> Mọi số liệu dưới đây lấy từ các lần chạy thật ngày 16/11/2026 trong lab, lưu ở `docs/protect/raw/*.json`. Các hình là ảnh chụp màn hình thật từ lab (cấu hình baseline), lưu ở `docs/report/images/` (`hinh-5-d*.png`); kịch bản chạy lại: `docs/protect/demo-waf.md`.
+> Mọi số liệu dưới đây lấy từ các lần chạy thật ngày 16/11/2026 trong lab, lưu ở `docs/protect/raw/*.json`. Các hình là ảnh chụp màn hình thật từ lab (cấu hình baseline), lưu ở `docs/report/images/` (`hinh-5-<số hình>-<mô tả>.png`, ví dụ `hinh-5-3-waf-chan-403.png` là Hình 5.3); kịch bản chạy lại: `docs/protect/demo-waf.md`.
 
 ## 5.1.1 Thiết kế
 
@@ -24,7 +24,7 @@ Máy kiểm thử ──► waf :8080 (Nginx + ModSecurity 3 + CRS 4.30) ──�
 | IP client | `api` đặt `TRUST_PROXY=2` (WAF → web → api); đã kiểm: IP ghi nhận là IP thật, `X-Forwarded-For` giả bị bỏ qua |
 | Luật riêng | `docker/waf/rules/*.conf` (dải ID 1000000–1001999); hiện **không cần loại trừ nào** ở paranoia 1 |
 
-![Hình 5.1](images/hinh-5-d2-bat-waf.png)
+![Hình 5.1](images/hinh-5-1-bat-waf.png)
 
 *Hình 5.1: Bật WAF bằng `docker-compose.waf.yml`: dịch vụ `waf` giữ cổng 8080 và `healthy`; `web` chỉ còn `8080/tcp` trong mạng Docker (không còn công khai ra máy host).*
 
@@ -58,17 +58,17 @@ Cách phân loại mỗi ca tấn công (không gộp chung thành "WAF chặn")
 
 Ghi chú: ở `DetectionOnly`, ModSecurity vẫn phát hiện và ghi 19 ca nhưng không chặn (yêu cầu đi tới ứng dụng, mã 200/201). Nginx từ chối `A-LFI1` (`%2f` trong đường dẫn) ở **cả bốn** cấu hình, kể cả khi không có WAF: đây là hành vi của Nginx, không phải luật CRS.
 
-![Hình 5.2](images/hinh-5-d1-khong-waf-lot.png)
+![Hình 5.2](images/hinh-5-2-khong-waf-lot.png)
 
 *Hình 5.2: Chưa có WAF: ca `A-SQLI2` (SQLi dạng UNION SELECT) nhận HTTP 200 — yêu cầu lọt tới ứng dụng, không có Rule ID hay điểm bất thường nào.*
 
-![Hình 5.3](images/hinh-5-d3-waf-chan-403.png)
+![Hình 5.3](images/hinh-5-3-waf-chan-403.png)
 
 *Hình 5.3: Có WAF: cùng ca `A-SQLI2` nhận HTTP 403, do ModSecurity chặn; anomaly score 15; Rule ID 942100, 942190, 942360.*
 
-![Hình 5.4](images/hinh-5-d3b-ba-ket-qua.png)
+![Hình 5.4](images/hinh-5-4-ba-ket-qua.png)
 
-*Hình 5.4: Ba kiểu kết quả khi có WAF: ModSecurity chặn (`A-XSS1`, `A-SCAN1`: 403, có Rule ID), Nginx từ chối (`A-LFI1`: 400, không có Rule ID), lọt qua (`A-UPL2`: 201, mã PHP trong nội dung tệp).*
+*Hình 5.4: Ba kiểu kết quả khi có WAF: ModSecurity chặn (`A-XSS1`, `A-SCAN1`: 403, có Rule ID), Nginx từ chối (`A-LFI1`: 400, không có Rule ID), lọt qua (`A-UPL2`: 201, mã PHP trong nội dung tệp). Ảnh chụp ngày 16/11, **trước khi vá GĐ3b**; sau vá ca `A-UPL2` trả 415 do ứng dụng từ chối (Hình 5.11 và mục 5.2.3).*
 
 ### Chi tiết từng ca — WAF `On` + hardened, paranoia 1
 
@@ -98,11 +98,11 @@ Ghi chú: ở `DetectionOnly`, ModSecurity vẫn phát hiện và ghi 19 ca như
 
 Anomaly score là tổng điểm các luật khớp (CRITICAL = 5, ERROR = 4, WARNING = 3, NOTICE = 2); request bị chặn khi tổng ≥ 5 (luật quyết định 949110). Mẫu 8 sự kiện audit log rút gọn: `docs/protect/raw/waf-audit-sample.json`.
 
-![Hình 5.5](images/hinh-5-d4-audit-log-de-doc.png)
+![Hình 5.5](images/hinh-5-5-audit-log-de-doc.png)
 
 *Hình 5.5: Bản ghi audit log của ca `A-SQLI2` ở dạng dễ đọc (`show-audit.mjs --last`): IP client, URI, hành động DENY (HTTP 403), anomaly score 15 (ngưỡng chặn 5) và 3 Rule ID.*
 
-![Hình 5.6](images/hinh-5-d4b-audit-log-json-tho.png)
+![Hình 5.6](images/hinh-5-6-audit-log-json-tho.png)
 
 *Hình 5.6: Các trường chính trích từ dòng JSON gốc của audit log (`/var/log/modsecurity/audit/audit.json`): `client_ip`, `time_stamp`, `is_interrupted`, `uri`, `http_code` và các `ruleId` (942100, 942190, 942360; 949110 là luật tổng hợp điểm quyết định chặn).*
 
@@ -120,7 +120,7 @@ Anomaly score là tổng điểm các luật khớp (CRITICAL = 5, ERROR = 4, WA
 | WAF `On` + baseline (paranoia 1) | 26 | 0 | 0 % |
 | WAF `On` + hardened, paranoia 1 | 26 (16 employee/admin + 10 agent) | **0** | **0 %** |
 
-![Hình 5.7](images/hinh-5-d5-functional-26-ca.png)
+![Hình 5.7](images/hinh-5-7-functional-26-ca.png)
 
 *Hình 5.7: 26 thao tác hợp lệ qua WAF (16 ca employee/admin, 10 ca của agent: đăng nhập, xem ticket, nhận việc, đổi trạng thái, bình luận nội bộ…): 26/26 thành công, 0 chặn nhầm.*
 
@@ -130,15 +130,15 @@ Anomaly score là tổng điểm các luật khớp (CRITICAL = 5, ERROR = 4, WA
 
 Trình duyệt đăng nhập bằng tài khoản kỹ thuật viên (`agent1`) vẫn dùng bình thường qua WAF; khi gõ chuỗi SQLi vào ô tìm kiếm, yêu cầu bị WAF chặn nên danh sách trả về trống.
 
-![Hình 5.8](images/hinh-5-d5b-giao-dien-qua-waf.png)
+![Hình 5.8](images/hinh-5-8-giao-dien-qua-waf.png)
 
 *Hình 5.8: Giao diện danh sách ticket hoạt động bình thường qua WAF.*
 
-![Hình 5.9](images/hinh-5-d5c-giao-dien-bi-chan.png)
+![Hình 5.9](images/hinh-5-9-giao-dien-bi-chan.png)
 
 *Hình 5.9: Gõ `' OR 1=1--` vào ô tìm kiếm: danh sách trống (yêu cầu bị WAF chặn, giao diện không hiển thị thông báo lỗi).*
 
-![Hình 5.10](images/hinh-5-d5d-log-yeu-cau-trinh-duyet.png)
+![Hình 5.10](images/hinh-5-10-log-yeu-cau-trinh-duyet.png)
 
 *Hình 5.10: Log WAF xác nhận chính yêu cầu từ trình duyệt (User-Agent Edge) bị chặn: `GET /api/tickets?q=' OR 1=1--…`, DENY (HTTP 403), anomaly score 10, luật 942100 (`show-audit.mjs --uri "OR 1=1"`).*
 
@@ -151,6 +151,20 @@ Trình duyệt đăng nhập bằng tài khoản kỹ thuật viên (`agent1`) v
 | 3 | 20 | 1 | 0 | 8/26 (30,8 %) | tìm kiếm tiếng Việt, tạo ticket ×2, bình luận ×3, upload ×2 (920272, 942xxx…) |
 
 Ở paranoia 3, ca `L-DETAIL` trả 400 là hệ quả dây chuyền (ca tạo ticket bị chặn nên không có ticket để xem), không phải chặn nhầm trực tiếp. **Chọn paranoia 1:** nâng mức không bắt thêm được ca đáng kể (chỉ `A-UPL2` ở mức 3) nhưng làm hỏng luồng nghiệp vụ chính; nếu dùng mức 2 phải bổ sung luật loại trừ hẹp theo URI + tham số.
+
+### Ảnh minh họa bổ sung
+
+![Hình 5.11](images/hinh-5-11-detection-21-ca.png)
+
+*Hình 5.11: Chạy đủ bộ 21 ca tấn công và 5 ca logic (hardened + WAF `On`, paranoia 1), ngày 17/11/2026, **sau khi vá GĐ3b**: 19 ca ModSecurity chặn (có Rule ID và anomaly score), `A-LFI1` do Nginx từ chối (400), `A-UPL2` do ứng dụng từ chối (415), 0 ca lọt. Trước vá GĐ3b, `A-UPL2` là ca lọt duy nhất (201).*
+
+![Hình 5.12](images/hinh-5-12-detectiononly.png)
+
+*Hình 5.12: WAF ở chế độ `DetectionOnly`: yêu cầu SQL injection **không bị chặn** (HTTP 401 của API, vì không có token) nhưng audit log vẫn ghi `ruleId` 942100 và 949110 với `is_interrupted: false`.*
+
+![Hình 5.13](images/hinh-5-13-paranoia2-chan-nham.png)
+
+*Hình 5.13: Paranoia 2: 3/26 thao tác hợp lệ bị chặn nhầm (`L-CREATE` rule 942200, `L-CREATE2` rule 941320 và 942131, `AG-NOTE` rule 942120), tỷ lệ 11,5 %. Vì vậy chọn paranoia 1.*
 
 ## 5.1.5 Độ trễ
 

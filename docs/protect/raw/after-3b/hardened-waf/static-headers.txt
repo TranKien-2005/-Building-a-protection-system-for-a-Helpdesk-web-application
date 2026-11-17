@@ -1,0 +1,19 @@
+HTTP/1.1 200 OK
+Date: Tue, 17 Nov 2026 08:07:02 GMT
+Content-Type: text/html
+Content-Length: 1134
+Connection: keep-alive
+Last-Modified: Sat, 14 Nov 2026 09:32:51 GMT
+ETag: "6af82ac3-46e"
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin
+Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-Rhilv5FJkPm3FdIsHCcAeX84/b52+FAY9mZUsgPew4Q='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+Cross-Origin-Opener-Policy: same-origin
+Cross-Origin-Resource-Policy: same-origin
+Cache-Control: no-cache
+Accept-Ranges: bytes
+Server: nginx
+Access-Control-Allow-Headers: *
+

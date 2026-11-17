@@ -21,8 +21,28 @@ const MAGIC = {
   'application/pdf': (b) => b.subarray(0, 5).toString() === '%PDF-',
   'text/plain': (b) => !b.includes(0), // không chứa byte NUL
 };
+// Tệp văn bản chứa thẻ mã thực thi (PHP, script, JSP/ASP, shebang) bị từ chối: lớp phòng thủ chiều sâu cho
+// trường hợp WAF không thấy được nội dung tệp (ca A-UPL2). Chỉ quét phần đầu tệp (HEAD_BYTES).
+const EXECUTABLE_MARKERS = /<\?php|<\?=|<script[\s>]|<%|^#!\s*\//im;
+const HEAD_BYTES = 8192;
+
+/** Trả null nếu nội dung hợp lệ, ngược lại trả lý do từ chối. */
+function inspectContent(mime, head) {
+  if (!MAGIC[mime](head)) return 'content_mismatch';
+  if (mime === 'text/plain' && EXECUTABLE_MARKERS.test(head.toString('utf8'))) return 'executable_content';
+  return null;
+}
 
 fs.mkdirSync(config.upload.dir, { recursive: true });
+
+/** Sự kiện mới `upload_rejected` cho Detect (không đổi các sự kiện cũ). audit() tự nuốt lỗi ghi log. */
+export function auditRejected(req, reason, extra = {}) {
+  return audit(req, 'upload_rejected', {
+    entityType: 'ticket',
+    entityId: req.params?.id,
+    metadata: { reason, ...extra },
+  });
+}
 
 export const upload = multer({
   storage: multer.diskStorage({
@@ -33,11 +53,12 @@ export const upload = multer({
     },
   }),
   limits: { fileSize: config.upload.maxBytes, files: 1 },
-  fileFilter: (_req, file, cb) => {
+  fileFilter: (req, file, cb) => {
     const ext = path.extname(file.originalname).toLowerCase();
     const ok =
       config.upload.allowedTypes.includes(file.mimetype) &&
       EXT_BY_MIME[file.mimetype]?.includes(ext);
+    if (!ok) auditRejected(req, 'type_or_extension', { mime: file.mimetype, ext });
     cb(ok ? null : new AppError(415, 'UNSUPPORTED_MEDIA_TYPE', 'Loại tệp không được phép.'), ok);
   },
 }).single('file');
@@ -82,15 +103,19 @@ export async function saveAttachment(req, ticketId) {
     ]);
   try {
     // Kiểm tra nội dung thật (magic bytes), không tin MIME do client khai báo
-    const head = Buffer.alloc(512);
+    const head = Buffer.alloc(HEAD_BYTES);
     const fd = await fs.promises.open(file.path, 'r');
-    const { bytesRead } = await fd.read(head, 0, 512, 0);
+    const { bytesRead } = await fd.read(head, 0, HEAD_BYTES, 0);
     await fd.close();
-    if (!MAGIC[file.mimetype](head.subarray(0, bytesRead))) {
+    const reason = inspectContent(file.mimetype, head.subarray(0, bytesRead));
+    if (reason) {
+      await auditRejected(req, reason, { mime: file.mimetype, size: file.size });
       throw new AppError(
         415,
         'UNSUPPORTED_MEDIA_TYPE',
-        'Nội dung tệp không khớp với loại tệp khai báo.',
+        reason === 'executable_content'
+          ? 'Nội dung tệp chứa mã thực thi nên bị từ chối.'
+          : 'Nội dung tệp không khớp với loại tệp khai báo.',
       );
     }
     const { rows } = await query(

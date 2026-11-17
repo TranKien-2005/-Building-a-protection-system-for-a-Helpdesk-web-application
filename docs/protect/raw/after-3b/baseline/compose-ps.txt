@@ -1,0 +1,4 @@
+NAME           IMAGE            COMMAND                  SERVICE   CREATED         STATUS                           PORTS
+itdesk-api-1   itdesk-api:lab   "docker-entrypoint.sh"   api       9 seconds ago   Up 6 seconds (healthy)           4000/tcp
+itdesk-db-1    postgres:16      "docker-entrypoint.s…"   db        29 hours ago    Up 30 minutes (healthy)          5432/tcp
+itdesk-web-1   itdesk-web:lab   "/docker-entrypoint.…"   web       9 seconds ago   Up 1 second (health: starting)   0.0.0.0:8080->8080/tcp

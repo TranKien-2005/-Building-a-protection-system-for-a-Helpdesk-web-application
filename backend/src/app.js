@@ -23,6 +23,12 @@ export function createApp() {
         crossOriginResourcePolicy: { policy: 'same-site' },
       }),
     );
+    // API trả dữ liệu theo người dùng (có ticket mật): không cho trình duyệt/proxy lưu đệm; tắt các tính năng thiết bị
+    app.use('/api', (_req, res, next) => {
+      res.setHeader('Cache-Control', 'no-store');
+      res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=()');
+      next();
+    });
   } else {
     app.use((_req, res, next) => {
       res.setHeader('X-Powered-By', 'Express');

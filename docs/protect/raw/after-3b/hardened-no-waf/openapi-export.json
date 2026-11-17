@@ -1,0 +1,479 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "ITDesk API (lab)",
+  "version": "0.1.0"
+ },
+ "servers": [
+  {
+   "url": "http://host.docker.internal:8080/api"
+  }
+ ],
+ "components": {
+  "securitySchemes": {
+   "bearer": {
+    "type": "http",
+    "scheme": "bearer",
+    "bearerFormat": "JWT"
+   }
+  }
+ },
+ "paths": {
+  "/health": {
+   "get": {
+    "summary": "Kiểm tra sức khỏe",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/auth/login": {
+   "post": {
+    "summary": "Đăng nhập",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/auth/me": {
+   "get": {
+    "summary": "Thông tin tài khoản hiện tại",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/auth/change-password": {
+   "post": {
+    "summary": "Đổi mật khẩu",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/auth/forgot-password": {
+   "post": {
+    "summary": "Quên mật khẩu",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/auth/reset-password": {
+   "post": {
+    "summary": "Đặt lại mật khẩu",
+    "parameters": [],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/categories": {
+   "get": {
+    "summary": "Danh mục đang bật",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/agents": {
+   "get": {
+    "summary": "Danh sách kỹ thuật viên",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/tickets": {
+   "get": {
+    "summary": "Danh sách ticket",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   },
+   "post": {
+    "summary": "Tạo ticket",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/tickets/{id}": {
+   "get": {
+    "summary": "Chi tiết ticket",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   },
+   "patch": {
+    "summary": "Cập nhật ticket",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/tickets/{id}/comments": {
+   "get": {
+    "summary": "Danh sách bình luận",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   },
+   "post": {
+    "summary": "Thêm bình luận",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/tickets/{id}/attachments": {
+   "post": {
+    "summary": "Tải tệp đính kèm",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/attachments/{id}/download": {
+   "get": {
+    "summary": "Tải tệp đính kèm về",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/dashboard/summary": {
+   "get": {
+    "summary": "Tổng hợp dashboard",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/admin/users": {
+   "get": {
+    "summary": "Danh sách người dùng",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   },
+   "post": {
+    "summary": "Tạo người dùng",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/admin/users/{id}": {
+   "patch": {
+    "summary": "Cập nhật người dùng",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/admin/users/{id}/unlock": {
+   "post": {
+    "summary": "Mở khóa tài khoản",
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/admin/departments": {
+   "get": {
+    "summary": "Danh sách phòng ban",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   },
+   "post": {
+    "summary": "Tạo phòng ban",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/admin/categories": {
+   "get": {
+    "summary": "Danh sách danh mục",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   },
+   "post": {
+    "summary": "Tạo danh mục",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  },
+  "/admin/audit-logs": {
+   "get": {
+    "summary": "Nhật ký kiểm toán",
+    "parameters": [],
+    "security": [
+     {
+      "bearer": []
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Thành công"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,7 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { pool } from './pool.js';
+import { adminPool as pool, closeAll } from './pool.js';
+import { ensureRoles } from './roles.js';
 
 const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../migrations');
 
@@ -30,6 +31,8 @@ export async function migrate({ silent = false } = {}) {
       client.release();
     }
   }
+  // Sau migration: (tạo lại) vai trò quyền tối thiểu và cấp quyền cho các bảng hiện có (idempotent)
+  await ensureRoles({ silent });
   if (!silent) console.log('Migration hoàn tất.');
 }
 
@@ -39,5 +42,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.error(e.message);
       process.exitCode = 1;
     })
-    .finally(() => pool.end());
+    .finally(() => closeAll());
 }

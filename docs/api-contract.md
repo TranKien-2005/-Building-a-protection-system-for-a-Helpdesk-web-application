@@ -28,11 +28,12 @@ Hợp đồng giữa front-end và back-end (đã đồng bộ với lược đ�
   "error": {
     "code": "VALIDATION_ERROR",
     "message": "Dữ liệu không hợp lệ.",
-    "details": [ { "field": "title", "message": "Tiêu đề tối thiểu 5 ký tự." } ]
+    "details": [ { "field": "title", "message": "Tiêu đề tối thiểu 5 ký tự." } ],
+    "requestId": "3b95439f-3649-49e5-b72b-9da5ab5f7937"
   }
 }
 ```
-`details` là mảng, có thể rỗng. Thông báo lỗi không chứa stack trace hay chi tiết nội bộ (SQL, đường dẫn).
+`details` là mảng, có thể rỗng. `requestId` (thêm ở GĐ3b) trùng header `X-Request-ID` và trường `request_id` trong log, dùng để đối chiếu mà không lộ chi tiết nội bộ. Thông báo lỗi không chứa stack trace hay chi tiết nội bộ (SQL, đường dẫn).
 
 ### 1.1 Mã lỗi chung
 

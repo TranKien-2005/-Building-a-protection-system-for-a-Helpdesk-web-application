@@ -1,0 +1,10 @@
+# Nmap 7.98 scan initiated Tue Nov 17 07:57:51 2026 as: /usr/bin/nmap -sV -p 8080,4000 -oN /out/nmap-external.txt -oX /out/nmap-external.xml host.docker.internal
+Nmap scan report for host.docker.internal (192.168.65.254)
+Host is up (0.0035s latency).
+
+PORT     STATE  SERVICE        VERSION
+4000/tcp closed remoteanything
+8080/tcp open   http           nginx
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Tue Nov 17 07:57:59 2026 -- 1 IP address (1 host up) scanned in 8.19 seconds

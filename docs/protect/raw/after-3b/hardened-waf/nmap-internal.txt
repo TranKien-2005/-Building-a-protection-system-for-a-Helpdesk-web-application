@@ -1,0 +1,89 @@
+# Nmap 7.98 scan initiated Tue Nov 17 07:58:01 2026 as: /usr/bin/nmap -sV -p 80,443,3000,4000,5432,8080 -oN /out/nmap-internal.txt -oX /out/nmap-internal.xml web api db waf
+Nmap scan report for web (172.18.0.4)
+Host is up (0.000024s latency).
+rDNS record for 172.18.0.4: itdesk-web-1.itdesk_default
+
+PORT     STATE  SERVICE        VERSION
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp closed ppp
+4000/tcp closed remoteanything
+5432/tcp closed postgresql
+8080/tcp open   http           nginx
+MAC Address: DA:9A:7A:93:09:52 (Unknown)
+
+Nmap scan report for api (172.18.0.3)
+Host is up (0.000068s latency).
+rDNS record for 172.18.0.3: itdesk-api-1.itdesk_default
+
+PORT     STATE  SERVICE         VERSION
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp closed ppp
+4000/tcp open   remoteanything?
+5432/tcp closed postgresql
+8080/tcp closed http-proxy
+1 service unrecognized despite returning data. If you know the service/version, please submit the following fingerprint at https://nmap.org/cgi-bin/submit.cgi?new-service :
+SF-Port4000-TCP:V=7.98%I=7%D=11/17%Time=6AFC0912%P=x86_64-unknown-linux-gn
+SF:u%r(GetRequest,45B,"HTTP/1\.1\x20404\x20Not\x20Found\r\nX-Request-ID:\x
+SF:20787c238a-fa5b-4be3-a405-92e7b6bf6141\r\nContent-Security-Policy:\x20d
+SF:efault-src\x20'none';frame-ancestors\x20'none';base-uri\x20'self';font-
+SF:src\x20'self'\x20https:\x20data:;form-action\x20'self';img-src\x20'self
+SF:'\x20data:;object-src\x20'none';script-src\x20'self';script-src-attr\x2
+SF:0'none';style-src\x20'self'\x20https:\x20'unsafe-inline';upgrade-insecu
+SF:re-requests\r\nCross-Origin-Opener-Policy:\x20same-origin\r\nCross-Orig
+SF:in-Resource-Policy:\x20same-site\r\nOrigin-Agent-Cluster:\x20\?1\r\nRef
+SF:errer-Policy:\x20no-referrer\r\nStrict-Transport-Security:\x20max-age=1
+SF:5552000;\x20includeSubDomains\r\nX-Content-Type-Options:\x20nosniff\r\n
+SF:X-DNS-Prefetch-Control:\x20off\r\nX-Download-Options:\x20noopen\r\nX-Fr
+SF:ame-Options:\x20SAMEORIGIN\r\nX-Permitted-Cross-Domain-Policies:\x20non
+SF:e\r\nX-XSS-Protection:\x200\r\nVary:\x20Origin\r\nAccess-Control-Expose
+SF:-Headers:\x20X-Request-ID,Location\r\nContent-Type:\x20application/json
+SF:;\x20charset=utf-8\r\nContent-Length:\x20142\r\nETag:\x20W/\"8e-C\+RX/t
+SF:l4mac3iJ8")%r(NoMachine,2F,"HTTP/1\.1\x20400\x20Bad\x20Request\r\nConne
+SF:ction:\x20close\r\n\r\n")%r(HTTPOptions,3C9,"HTTP/1\.1\x20204\x20No\x20
+SF:Content\r\nX-Request-ID:\x20eafbfd38-b2da-47ee-8008-339e07014e2b\r\nCon
+SF:tent-Security-Policy:\x20default-src\x20'none';frame-ancestors\x20'none
+SF:';base-uri\x20'self';font-src\x20'self'\x20https:\x20data:;form-action\
+SF:x20'self';img-src\x20'self'\x20data:;object-src\x20'none';script-src\x2
+SF:0'self';script-src-attr\x20'none';style-src\x20'self'\x20https:\x20'uns
+SF:afe-inline';upgrade-insecure-requests\r\nCross-Origin-Opener-Policy:\x2
+SF:0same-origin\r\nCross-Origin-Resource-Policy:\x20same-site\r\nOrigin-Ag
+SF:ent-Cluster:\x20\?1\r\nReferrer-Policy:\x20no-referrer\r\nStrict-Transp
+SF:ort-Security:\x20max-age=15552000;\x20includeSubDomains\r\nX-Content-Ty
+SF:pe-Options:\x20nosniff\r\nX-DNS-Prefetch-Control:\x20off\r\nX-Download-
+SF:Options:\x20noopen\r\nX-Frame-Options:\x20SAMEORIGIN\r\nX-Permitted-Cro
+SF:ss-Domain-Policies:\x20none\r\nX-XSS-Protection:\x200\r\nVary:\x20Origi
+SF:n,\x20Access-Control-Request-Headers\r\nAccess-Control-Allow-Methods:\x
+SF:20GET,POST,PATCH,OPTIONS\r\nAccess-Control-Expose-Headers:\x20X-Request
+SF:-ID,Location\r\nContent-");
+MAC Address: 3A:8B:3B:81:E3:26 (Unknown)
+
+Nmap scan report for db (172.18.0.2)
+Host is up (0.000020s latency).
+rDNS record for 172.18.0.2: itdesk-db-1.itdesk_default
+
+PORT     STATE  SERVICE        VERSION
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp closed ppp
+4000/tcp closed remoteanything
+5432/tcp open   postgresql     PostgreSQL DB 9.6.0 or later
+8080/tcp closed http-proxy
+MAC Address: AE:23:BF:78:6F:09 (Unknown)
+
+Nmap scan report for waf (172.18.0.5)
+Host is up (0.000019s latency).
+rDNS record for 172.18.0.5: itdesk-waf-1.itdesk_default
+
+PORT     STATE  SERVICE        VERSION
+80/tcp   closed http
+443/tcp  closed https
+3000/tcp closed ppp
+4000/tcp closed remoteanything
+5432/tcp closed postgresql
+8080/tcp open   http           nginx
+MAC Address: BA:12:D7:82:6F:A5 (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Tue Nov 17 07:58:15 2026 -- 4 IP addresses (4 hosts up) scanned in 14.10 seconds

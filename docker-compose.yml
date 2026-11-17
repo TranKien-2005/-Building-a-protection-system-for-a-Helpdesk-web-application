@@ -57,7 +57,18 @@ services:
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:8080}
       # Giá trị cố định cho môi trường container
       PORT: '4000'
-      DATABASE_URL: postgres://${POSTGRES_USER:-itdesk}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-itdesk}
+      # Ứng dụng dùng vai trò quyền tối thiểu itdesk_app (tạo tự động khi khởi động, xem backend/src/db/roles.js).
+      # Mật khẩu chỉ dùng ký tự [A-Za-z0-9_-] để nhúng được vào URL.
+      DATABASE_URL: postgres://${APP_DB_USER:-itdesk_app}:${APP_DB_PASSWORD:?Thiếu APP_DB_PASSWORD (xem backend/.env.example)}@db:5432/${POSTGRES_DB:-itdesk}
+      # Bootstrap (superuser của image Postgres): CHỈ dùng cho migrate/seed/tạo vai trò lúc khởi tạo; entrypoint gỡ
+      # biến này khỏi tiến trình server nên server không bao giờ cầm thông tin superuser.
+      MIGRATE_DATABASE_URL: postgres://${POSTGRES_USER:-itdesk}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-itdesk}
+      APP_DB_USER: ${APP_DB_USER:-itdesk_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+      # Vai trò chỉ đọc cho sao lưu pg_dump (GĐ6)
+      BACKUP_DB_USER: ${BACKUP_DB_USER:-itdesk_backup}
+      BACKUP_DB_PASSWORD: ${BACKUP_DB_PASSWORD:?Thiếu BACKUP_DB_PASSWORD (xem backend/.env.example)}
+      MAIL_MOCK_LOG_LINK: ${MAIL_MOCK_LOG_LINK:-false}
       UPLOAD_DIR: /app/uploads
       LOG_FILE: /var/log/itdesk/app.log
       # Số lớp proxy phía trước api (nginx = 1; khi chèn thêm WAF thì đặt 2) để lấy đúng IP client
@@ -81,8 +92,10 @@ services:
         condition: service_healthy
     # Điểm vào duy nhất. Khi thêm WAF: cho WAF giữ cổng ${WEB_PORT}, chuyển web sang `expose`
     # và trỏ WAF về web:8080; cách truy cập http://localhost:8080 không đổi.
+    # WEB_BIND chọn giao diện mạng công khai cổng này: 0.0.0.0 (mặc định, mọi giao diện; baseline) hoặc 127.0.0.1
+    # (chỉ máy host; hardened). Truy cập từ container trong mạng Docker (waf:8080/web:8080) không bị ảnh hưởng.
     ports:
-      - '${WEB_PORT:-8080}:8080'
+      - '${WEB_BIND:-0.0.0.0}:${WEB_PORT:-8080}:8080'
 
 # Volume đặt tên cố định (không bị thêm tiền tố) để sao lưu/khôi phục:
 #   docker run --rm -v itdesk_pgdata:/data -v "$PWD":/backup alpine tar czf /backup/pgdata.tgz -C /data .

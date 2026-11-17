@@ -5,7 +5,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { config } from '../config/index.js';
 import { SLA_HOURS } from '../utils/validation.js';
-import { pool } from './pool.js';
+import { adminPool as pool, closeAll } from './pool.js';
 
 // Toàn bộ dữ liệu dưới đây là GIẢ và CỐ ĐỊNH (không dùng số ngẫu nhiên): chạy lại cho kết quả giống nhau.
 // Chỉ dùng trong lab.
@@ -622,5 +622,5 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.error(e.message);
       process.exitCode = 1;
     })
-    .finally(() => pool.end());
+    .finally(() => closeAll());
 }

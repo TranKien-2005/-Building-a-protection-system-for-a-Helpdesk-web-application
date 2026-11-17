@@ -46,7 +46,7 @@ WAF_AUDIT=0 node docker/waf/tests/detection.mjs demo-khong-waf --only A-SQLI2
 
 | | |
 |---|---|
-| **Ảnh cần chụp** | `docs/report/images/hinh-5-d1-khong-waf-lot.png` — cả A1 (bảng 3 dịch vụ) và dòng kết quả A2, thấy rõ `HTTP 200` và `LỌT QUA` |
+| **Ảnh cần chụp** | `docs/report/images/hinh-5-2-khong-waf-lot.png` — cả A1 (bảng 3 dịch vụ) và dòng kết quả A2, thấy rõ `HTTP 200` và `LỌT QUA` |
 | **Thuyết minh** | "Đây là hệ thống Helpdesk chưa có lớp bảo vệ nào ở phía trước. Em gửi một yêu cầu có chứa mã SQL injection. Kết quả là HTTP 200: yêu cầu đi thẳng tới ứng dụng mà không bị ai chặn. Ở bước này không có lớp nào kiểm tra nội dung yêu cầu." |
 
 > Lưu ý khi thuyết minh: "LỌT QUA" nghĩa là yêu cầu tới được ứng dụng, **không** có nghĩa tấn công đã thành công.
@@ -65,7 +65,7 @@ docker compose -f docker-compose.yml -f docker-compose.waf.yml --env-file backen
 
 | | |
 |---|---|
-| **Ảnh cần chụp** | `docs/report/images/hinh-5-d2-bat-waf.png` — bảng 4 dịch vụ, nhìn thấy `waf` giữ cổng 8080, `web` chỉ `8080/tcp` |
+| **Ảnh cần chụp** | `docs/report/images/hinh-5-1-bat-waf.png` — bảng 4 dịch vụ, nhìn thấy `waf` giữ cổng 8080, `web` chỉ `8080/tcp` |
 | **Thuyết minh** | "Bây giờ em bật lớp WAF bằng một file cấu hình bổ sung, không sửa code ứng dụng. WAF giữ cổng 8080 mà người dùng vẫn truy cập; ứng dụng phía sau không còn mở ra ngoài. Mọi yêu cầu phải đi qua WAF." |
 
 ---
@@ -95,7 +95,7 @@ node docker/waf/tests/detection.mjs demo-co-waf --only A-XSS1,A-SCAN1,A-LFI1,A-U
 
 | | |
 |---|---|
-| **Ảnh cần chụp** | `docs/report/images/hinh-5-d3-waf-chan-403.png` — dòng C1 (HTTP 403, ModSecurity CHẶN, score=15, 3 Rule ID). Nếu chạy C2: `hinh-5-d3b-ba-ket-qua.png` (ModSecurity chặn / Nginx từ chối / lọt qua) |
+| **Ảnh cần chụp** | `docs/report/images/hinh-5-3-waf-chan-403.png` — dòng C1 (HTTP 403, ModSecurity CHẶN, score=15, 3 Rule ID). Nếu chạy C2: `hinh-5-4-ba-ket-qua.png` (ModSecurity chặn / Nginx từ chối / lọt qua) |
 | **Thuyết minh** | "Cùng yêu cầu đó, bây giờ nhận HTTP 403 — bị WAF chặn, không tới được ứng dụng. Có 3 luật cùng phát hiện (942100, 942190, 942360), tổng điểm 15, vượt ngưỡng 5 nên bị chặn." Nếu chạy C2: "WAF không phải tất cả: một ca do chính Nginx từ chối vì đường dẫn dị dạng (400), và một ca mã độc nằm trong nội dung tệp tải lên thì WAF chưa bắt được — phải kiểm tra ở code, ở giai đoạn vá." |
 
 ---
@@ -134,7 +134,7 @@ Mong đợi: `client_ip`, `time_stamp`, `is_interrupted:true`, `uri`, `http_code
 
 | | |
 |---|---|
-| **Ảnh cần chụp** | `docs/report/images/hinh-5-d4-audit-log-de-doc.png` — kết quả `show-audit.mjs --last` (thấy IP, URI, hành động, anomaly score, Rule ID). Tuỳ chọn: `hinh-5-d4b-audit-log-json-tho.png` — dòng JSON gốc |
+| **Ảnh cần chụp** | `docs/report/images/hinh-5-5-audit-log-de-doc.png` — kết quả `show-audit.mjs --last` (thấy IP, URI, hành động, anomaly score, Rule ID). Tuỳ chọn: `hinh-5-6-audit-log-json-tho.png` — dòng JSON gốc |
 | **Thuyết minh** | "Mỗi lần chặn, WAF ghi một bản ghi audit log dạng JSON. Đây là cách em đọc lại: thời gian, địa chỉ nguồn, URI bị tấn công, hành động là DENY, điểm bất thường 15 và danh sách Rule ID đã khớp. Log này là đầu vào cho giai đoạn Detect gửi cảnh báo Telegram và giai đoạn Respond tự chặn IP bằng Fail2ban." |
 
 ---
@@ -152,19 +152,19 @@ Tổng hợp: {"total":26,"passed":26,"falsePositives":0,"falsePositiveRate":"0.
 
 **Bước E2 — (tuỳ chọn, khoảng 30 giây) cho thấy bằng giao diện web** (không cần DevTools/F12):
 
-1. Mở trình duyệt, vào `http://localhost:8080`, đăng nhập `agent1@itdesk.local` / `Lab#Itdesk2026` (mật khẩu lab). Vào mục **Tất cả ticket**: danh sách hiện bình thường → giao diện dùng được qua WAF. *(Chụp `hinh-5-d5b-giao-dien-qua-waf.png`.)*
-2. Ở ô tìm kiếm trong trang đó gõ `' OR 1=1--` rồi Enter. Danh sách trở thành **bảng trống** (không có ticket nào): lý do là trình duyệt đã gửi yêu cầu tìm kiếm có chứa mã SQL injection, **WAF chặn bằng 403** nên không có dữ liệu trả về. Giao diện hiện tại không hiển thị thông báo lỗi 403, chỉ hiện bảng trống. *(Chụp `hinh-5-d5c-giao-dien-bi-chan.png`: thấy cả ô tìm kiếm có `' OR 1=1--` lẫn bảng trống, và thanh địa chỉ `…/tickets?q=%27%20OR%201%3D1--`.)*
+1. Mở trình duyệt, vào `http://localhost:8080`, đăng nhập `agent1@itdesk.local` / `Lab#Itdesk2026` (mật khẩu lab). Vào mục **Tất cả ticket**: danh sách hiện bình thường → giao diện dùng được qua WAF. *(Chụp `hinh-5-8-giao-dien-qua-waf.png`.)*
+2. Ở ô tìm kiếm trong trang đó gõ `' OR 1=1--` rồi Enter. Danh sách trở thành **bảng trống** (không có ticket nào): lý do là trình duyệt đã gửi yêu cầu tìm kiếm có chứa mã SQL injection, **WAF chặn bằng 403** nên không có dữ liệu trả về. Giao diện hiện tại không hiển thị thông báo lỗi 403, chỉ hiện bảng trống. *(Chụp `hinh-5-9-giao-dien-bi-chan.png`: thấy cả ô tìm kiếm có `' OR 1=1--` lẫn bảng trống, và thanh địa chỉ `…/tickets?q=%27%20OR%201%3D1--`.)*
 3. Quay lại terminal, chứng minh bằng log WAF rằng **chính yêu cầu từ trình duyệt đó bị chặn**:
    ```bash
    node docker/waf/tests/show-audit.mjs --uri "OR 1=1"
    ```
-   (`--uri` = tìm yêu cầu **mới nhất** có URI chứa đoạn chữ này.) **Mong đợi:** `Yêu cầu: GET /api/tickets?q=' OR 1=1--&sort=…`, `User-Agent` là trình duyệt của bạn (Mozilla/… Edg/…), `Hành động: DENY (HTTP 403 …)`, `Anomaly score` ≥ 5 và Rule ID `942100`. *(Chụp `hinh-5-d5d-log-yeu-cau-trinh-duyet.png`.)*
+   (`--uri` = tìm yêu cầu **mới nhất** có URI chứa đoạn chữ này.) **Mong đợi:** `Yêu cầu: GET /api/tickets?q=' OR 1=1--&sort=…`, `User-Agent` là trình duyệt của bạn (Mozilla/… Edg/…), `Hành động: DENY (HTTP 403 …)`, `Anomaly score` ≥ 5 và Rule ID `942100`. *(Chụp `hinh-5-10-log-yeu-cau-trinh-duyet.png`.)*
 
 > **Không bấm được F12?** Không cần DevTools: bước 3 dùng log của WAF để chứng minh mã 403. Nếu vẫn muốn xem trong trình duyệt, thử `Ctrl+Shift+I`, hoặc menu `⋯` → *Công cụ khác* → *Công cụ dành cho nhà phát triển*; có thể F12 đang bị phần mềm quay màn hình chiếm phím tắt.
 
 | | |
 |---|---|
-| **Ảnh cần chụp** | `docs/report/images/hinh-5-d5-functional-26-ca.png` — phần cuối kết quả E1 (các dòng `AG-*` và dòng Tổng hợp `falsePositives: 0`). Tuỳ chọn (bước E2): `hinh-5-d5b-giao-dien-qua-waf.png`, `hinh-5-d5c-giao-dien-bi-chan.png`, `hinh-5-d5d-log-yeu-cau-trinh-duyet.png` |
+| **Ảnh cần chụp** | `docs/report/images/hinh-5-7-functional-26-ca.png` — phần cuối kết quả E1 (các dòng `AG-*` và dòng Tổng hợp `falsePositives: 0`). Tuỳ chọn (bước E2): `hinh-5-8-giao-dien-qua-waf.png`, `hinh-5-9-giao-dien-bi-chan.png`, `hinh-5-10-log-yeu-cau-trinh-duyet.png` |
 | **Thuyết minh** | "Quan trọng không kém là WAF không chặn nhầm người dùng thật. 26 thao tác hợp lệ gồm cả luồng của kỹ thuật viên: nhận việc, đổi trạng thái, bình luận có dấu tiếng Việt và ký tự đặc biệt — đều đi qua, 0 ca bị chặn nhầm. Lưu ý: em phải cho phép phương thức PATCH, vì mặc định WAF chặn PATCH mà ứng dụng cần nó để nhận việc." |
 
 ---
