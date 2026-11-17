@@ -18,3 +18,6 @@ uploads-test/
 
 # Bản sao lưu thủ công (xem README mục 6)
 backup/
+
+# Cho phép các tệp mẫu cấu hình (không chứa bí mật), ví dụ docker/detect/.env.detect.example
+!.env.*.example

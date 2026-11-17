@@ -52,3 +52,17 @@ Số hình đánh theo thứ tự xuất hiện trong `05-protect-code.md`.
 | `hinh-5-25-bang-truoc-sau.png` | 5.25 | Bảng so sánh trước/sau | 5.2.5 |
 | `hinh-5-26-baseline-kiem-nhanh.png` | 5.26 | Kiểm nhanh baseline sau vá | 5.2.5 |
 | `hinh-5-15a-npm-audit-truoc.png` | — | **SAI NỘI DUNG (ảnh trang Facebook), không dùng; thay hoặc xóa** | — |
+
+# Ảnh minh họa chương 6 (Detect) — chụp 17/11/2026
+
+Số hình theo thứ tự xuất hiện trong `06-detect.md`. Hai ảnh Telegram đã được cắt, chỉ giữ khung chat (bỏ danh sách chat bên trái).
+
+| Tệp | Hình | Nội dung |
+|---|---|---|
+| `hinh-6-1-audit-logs-ung-dung.png` | 6.1 | Thống kê sự kiện trong `audit_logs` |
+| `hinh-6-2-telegram-r7-r5.png` | 6.2 | Telegram: cảnh báo R7 và R5 (2 tin) |
+| `hinh-6-3-telegram-r2-r3.png` | 6.3 | Telegram: cảnh báo R2 và R3 |
+| `hinh-6-4-kiem-thu-14-14.png` | 6.4 | 14 kiểm thử đơn vị đạt |
+| `hinh-6-5-detect-hai-cua-so.png` | 6.5 | Hai cửa sổ: tạo sự kiện và bộ phát hiện |
+| `hinh-6-6-do-tre.png` | 6.6 | Bảng độ trễ cảnh báo |
+

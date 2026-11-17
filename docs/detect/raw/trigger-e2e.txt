@@ -1,0 +1,41 @@
+10:31:02.863 === Kịch bản R1 ===
+10:31:03.370 R1 yêu cầu 1: HTTP 403
+10:31:03.412 R1 yêu cầu 2: HTTP 403
+10:31:03.449 R1 yêu cầu 3: HTTP 403
+10:31:03.475 R1 yêu cầu 4: HTTP 403
+10:31:03.527 R1 yêu cầu 5: HTTP 403
+10:31:03.553 R1 yêu cầu 6: HTTP 403
+10:31:03.554 Nghỉ 65 giây để không chạm giới hạn tần suất đăng nhập...
+10:32:08.566 === Kịch bản R4 ===
+10:32:08.958 R4 gọi /api/admin/users lần 1: HTTP 403
+10:32:08.994 R4 gọi /api/admin/users lần 2: HTTP 403
+10:32:09.008 R4 gọi /api/admin/users lần 3: HTTP 403
+10:32:09.028 R4 gọi /api/admin/users lần 4: HTTP 403
+10:32:09.041 R4 gọi /api/admin/users lần 5: HTTP 403
+10:32:09.055 R4 gọi /api/admin/users lần 6: HTTP 403
+10:32:09.055 Nghỉ 65 giây để không chạm giới hạn tần suất đăng nhập...
+10:33:14.071 === Kịch bản R5 ===
+10:33:14.630 R5 đổi employee2 -> agent: HTTP 200
+10:33:16.226 R5 đổi lại employee2 -> employee: HTTP 200
+10:33:16.226 Nghỉ 65 giây để không chạm giới hạn tần suất đăng nhập...
+10:34:21.241 === Kịch bản R7 ===
+10:34:21.777 R7 tải lên tệp chứa thẻ PHP: HTTP 415
+10:34:21.777 Nghỉ 65 giây để không chạm giới hạn tần suất đăng nhập...
+10:35:26.778 === Kịch bản R6 ===
+10:35:27.510 R6 đổi mật khẩu sai lần 1: HTTP 401
+10:35:27.815 R6 đổi mật khẩu sai lần 2: HTTP 401
+10:35:28.109 R6 đổi mật khẩu sai lần 3: HTTP 401
+10:35:28.167 R6 quên mật khẩu lần 1 (employee5): HTTP 200
+10:35:28.189 R6 quên mật khẩu lần 2 (employee5): HTTP 200
+10:35:28.219 R6 quên mật khẩu lần 3 (employee5): HTTP 200
+10:35:28.243 R6 quên mật khẩu lần 4 (employee5): HTTP 200
+10:35:28.604 Nghỉ 65 giây để không chạm giới hạn tần suất đăng nhập...
+10:36:33.605 === Kịch bản R2 ===
+10:36:33.973 R2 đăng nhập sai lần 1: HTTP 401
+10:36:34.303 R2 đăng nhập sai lần 2: HTTP 401
+10:36:34.752 R2 đăng nhập sai lần 3: HTTP 401
+10:36:35.081 R2 đăng nhập sai lần 4: HTTP 401
+10:36:35.610 R2 đăng nhập sai lần 5: HTTP 401
+10:36:35.703 R2 đăng nhập sai lần 6: HTTP 423
+10:36:36.305 Mở khóa employee4: HTTP 200
+10:36:36.306 Xong. Xem cảnh báo ở cửa sổ detect.mjs và trên Telegram.

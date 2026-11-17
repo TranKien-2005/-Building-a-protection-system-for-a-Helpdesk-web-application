@@ -231,3 +231,10 @@ Thay đổi cấu hình cần báo Bạn B: URL DB riêng cho api (`DATABASE_URL
 | 3 | ZAP web: cảnh báo "CSP Header Not Set" (Medium) được thay bằng "CSP: style-src unsafe-inline" (Medium) | Đúng như đã chấp nhận ở mục 7.1 (quyết định 7) | Ghi vào rủi ro còn lại (R-07) |
 
 Kết quả quét 17/11 và so sánh: `docs/protect/before-after.md`; dữ liệu thô: `docs/protect/raw/after-3b/`.
+
+### 7.7 Phát hiện khi làm GĐ4 (17/11/2026, chỉ ghi nhận)
+
+| # | Phát hiện | Tác động | Đề xuất |
+|---|---|---|---|
+| 1 | Audit log ModSecurity (`MODSEC_AUDIT_LOG_PARTS: ABIJDEFHZ`) ghi **toàn bộ header của yêu cầu, gồm `Authorization: Bearer <JWT>`** | Ai đọc được `/var/log/modsecurity/audit/audit.json` (volume `itdesk_waf_logs`) lấy được token còn hạn (30 phút ở hardened; thu hồi khi đổi/đặt lại mật khẩu). Bộ phát hiện GĐ4 không sao chép header vào cảnh báo (có kiểm thử) | GĐ5/hardening WAF (Bạn B): che trường `Authorization` khi ghi log hoặc bỏ phần header khỏi log nếu không cần; hạn chế quyền đọc volume |
+

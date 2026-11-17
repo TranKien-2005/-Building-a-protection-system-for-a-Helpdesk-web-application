@@ -1,0 +1,9 @@
+ITDesk Detect bắt đầu. Telegram: BẬT | R1 5/60s, R2 5/300s, R4 5/300s, R6 3/300s
+  nguồn app: itdesk-api-1:/var/log/itdesk/app.log từ byte 2050151
+  nguồn waf: itdesk-waf-1:/var/log/modsecurity/audit/audit.json từ byte 3141312
+2026-11-17T10:39:18.218Z [CAO] R7 Tải lên tệp bị từ chối | IP 172.18.0.1 | Tệp tải lên bị từ chối: chứa mã thực thi (người dùng #5). (trễ 510 ms)
+2026-11-17T10:39:18.728Z [CAO] R1 WAF chặn nhiều yêu cầu từ cùng một IP | IP 172.18.0.1 | 5 yêu cầu bị WAF chặn trong 60 giây. Luật đã khớp: 942100. Yêu cầu gần nhất: GET /api/tickets?q=%27%20OR%201%3D1-- (trễ 2728 ms)
+2026-11-17T10:39:19.926Z [CAO] R5 Đổi vai trò người dùng | IP 172.18.0.1 | Vai trò của người dùng #6 đổi từ employee sang agent, do người dùng #1 thực hiện. (trễ 1094 ms)
+2026-11-17T10:39:21.345Z [CAO] R5 Đổi vai trò người dùng | IP 172.18.0.1 | Vai trò của người dùng #6 đổi từ agent sang employee, do người dùng #1 thực hiện. (trễ 959 ms)
+2026-11-17T10:39:23.011Z [CAO] R2 Dò mật khẩu đăng nhập | IP 172.18.0.1 | 5 lần đăng nhập sai trong 300 giây, lý do gần nhất: bad_password. (trễ 721 ms)
+2026-11-17T10:39:23.018Z [CAO] R3 Tài khoản bị khóa | IP 172.18.0.1 | Tài khoản #8 bị khóa tạm thời. Nguồn: ĐĂNG NHẬP sai nhiều lần. (trễ 723 ms)

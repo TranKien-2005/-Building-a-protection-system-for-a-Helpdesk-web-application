@@ -1,0 +1,24 @@
+10:39:16.577 === Kịch bản R1 ===
+10:39:16.787 R1 yêu cầu 1: HTTP 403
+10:39:16.804 R1 yêu cầu 2: HTTP 403
+10:39:16.819 R1 yêu cầu 3: HTTP 403
+10:39:16.831 R1 yêu cầu 4: HTTP 403
+10:39:16.841 R1 yêu cầu 5: HTTP 403
+10:39:16.853 R1 yêu cầu 6: HTTP 403
+10:39:16.853 Xong. Xem cảnh báo ở cửa sổ detect.mjs và trên Telegram.
+10:39:17.035 === Kịch bản R7 ===
+10:39:17.718 R7 tải lên tệp chứa thẻ PHP: HTTP 415
+10:39:17.718 Xong. Xem cảnh báo ở cửa sổ detect.mjs và trên Telegram.
+10:39:17.971 === Kịch bản R5 ===
+10:39:18.856 R5 đổi employee2 -> agent: HTTP 200
+10:39:20.394 R5 đổi lại employee2 -> employee: HTTP 200
+10:39:20.394 Xong. Xem cảnh báo ở cửa sổ detect.mjs và trên Telegram.
+10:39:20.568 === Kịch bản R2 ===
+10:39:20.979 R2 đăng nhập sai lần 1: HTTP 401
+10:39:21.325 R2 đăng nhập sai lần 2: HTTP 401
+10:39:21.693 R2 đăng nhập sai lần 3: HTTP 401
+10:39:22.000 R2 đăng nhập sai lần 4: HTTP 401
+10:39:22.299 R2 đăng nhập sai lần 5: HTTP 401
+10:39:22.320 R2 đăng nhập sai lần 6: HTTP 423
+10:39:22.894 Mở khóa employee4: HTTP 200
+10:39:22.895 Xong. Xem cảnh báo ở cửa sổ detect.mjs và trên Telegram.

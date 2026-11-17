@@ -2,6 +2,8 @@
 
 Cập nhật 16/11/2026. Đọc kèm [`docs/protect/README.md`](protect/README.md) (mục "GĐ3b") và [`docs/protect/hardening-backlog.md`](protect/hardening-backlog.md) (mục 7). Mọi nội dung chỉ áp dụng cho **lab của nhóm**.
 
+> **Cập nhật 17/11 (tối):** GĐ4 (Detect) đã được cài sẵn trong `docker/detect/` (quy tắc R1–R7 theo đúng bảng 3.3 bên dưới, gửi Telegram) và có tài liệu ở `docs/detect/`. Bạn B **không phải viết lại**: chạy thử, rà ngưỡng, rồi dùng cho GĐ5 (Respond). Quy tắc R1–R7 trong bộ này do phía Bạn A định nghĩa (xem `docs/detect/README.md` mục 5); nếu R1–R7 của Bạn B khác, đối chiếu và thống nhất.
+
 **Tóm tắt:** mã nguồn đã vá (cùng một mã cho baseline và hardened, khác nhau ở file env). Bạn cần (1) thêm 4 nhóm biến vào file env cục bộ, (2) biết các sự kiện log mới/đổi, (3) không sửa backend/frontend.
 
 ---

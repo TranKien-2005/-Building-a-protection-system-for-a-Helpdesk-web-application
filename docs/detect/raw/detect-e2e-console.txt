@@ -1,0 +1,12 @@
+ITDesk Detect bắt đầu. Telegram: TẮT (chỉ in console) | R1 5/60s, R2 5/300s, R4 5/300s, R6 3/300s
+  nguồn app: itdesk-api-1:/var/log/itdesk/app.log từ byte 2023034
+  nguồn waf: itdesk-waf-1:/var/log/modsecurity/audit/audit.json từ byte 3090523
+2026-11-17T10:31:04.809Z [CAO] R1 WAF chặn nhiều yêu cầu từ cùng một IP | IP 172.18.0.1 | 5 yêu cầu bị WAF chặn trong 60 giây. Luật đã khớp: 942100. Yêu cầu gần nhất: GET /api/tickets?q=%27%20OR%201%3D1-- (trễ 1809 ms)
+2026-11-17T10:32:10.073Z [TRUNG BÌNH] R4 Nhiều lần bị từ chối quyền (403) | IP 172.18.0.1 | 5 lần bị từ chối quyền (403) trong 300 giây (người dùng #7), gần nhất: GET /api/admin/users (trễ 1038 ms)
+2026-11-17T10:33:14.696Z [CAO] R5 Đổi vai trò người dùng | IP 172.18.0.1 | Vai trò của người dùng #6 đổi từ employee sang agent, do người dùng #1 thực hiện. (trễ 91 ms)
+2026-11-17T10:33:16.479Z [CAO] R5 Đổi vai trò người dùng | IP 172.18.0.1 | Vai trò của người dùng #6 đổi từ agent sang employee, do người dùng #1 thực hiện. (trễ 279 ms)
+2026-11-17T10:34:21.924Z [CAO] R7 Tải lên tệp bị từ chối | IP 172.18.0.1 | Tệp tải lên bị từ chối: chứa mã thực thi (người dùng #5). (trễ 173 ms)
+2026-11-17T10:35:28.543Z [TRUNG BÌNH] R6 Lạm dụng đổi/quên mật khẩu hoặc vượt giới hạn tần suất | IP 172.18.0.1 | Đổi mật khẩu sai nhiều lần: 3 lần nhập sai mật khẩu hiện tại trong 300 giây (tài khoản #10). (trễ 440 ms)
+2026-11-17T10:35:28.544Z [TRUNG BÌNH] R6 Lạm dụng đổi/quên mật khẩu hoặc vượt giới hạn tần suất | IP 172.18.0.1 | Quên mật khẩu vượt giới hạn theo email (tài khoản #9): có thể là làm ngập hộp thư hoặc dò tài khoản. (trễ 309 ms)
+2026-11-17T10:36:36.025Z [CAO] R2 Dò mật khẩu đăng nhập | IP 172.18.0.1 | 5 lần đăng nhập sai trong 300 giây, lý do gần nhất: bad_password. (trễ 475 ms)
+2026-11-17T10:36:36.026Z [CAO] R3 Tài khoản bị khóa | IP 172.18.0.1 | Tài khoản #8 bị khóa tạm thời. Nguồn: ĐĂNG NHẬP sai nhiều lần. (trễ 458 ms)
