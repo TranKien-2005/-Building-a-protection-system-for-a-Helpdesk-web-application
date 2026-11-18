@@ -1,0 +1,2 @@
+Gỡ chặn 172.19.0.8 khỏi itdesk-waf
+WAF tự nạp lại danh sách trong khoảng 1-2 giây.

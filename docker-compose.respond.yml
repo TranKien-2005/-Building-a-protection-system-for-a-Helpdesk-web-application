@@ -1,0 +1,54 @@
+# GĐ5 - RESPOND: Fail2ban tự chặn IP vi phạm (RS.MI-1, RS.MI-2, RS.CO-2). Dùng CÙNG với WAF:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.waf.yml -f docker-compose.respond.yml \
+#     --env-file backend/.env.hardened up -d
+#
+# Luồng: WAF/app ghi log -> Fail2ban đọc (chỉ đọc) -> vượt ngưỡng thì ghi "deny <ip>;" vào volume itdesk_waf_blocklist
+#        -> WAF thấy tệp đổi, tự `nginx -s reload` -> IP đó nhận 403 cho mọi yêu cầu trong bantime (600 giây).
+# Fail2ban KHÔNG cần quyền mạng (NET_ADMIN) hay Docker socket. Quản lý: node docker/respond/respond.mjs status
+name: itdesk
+
+services:
+  fail2ban:
+    # Fail2ban 1.1.0 (Alpine), ghim phiên bản
+    image: crazymax/fail2ban:1.1.0
+    restart: unless-stopped
+    depends_on:
+      waf:
+        condition: service_healthy
+    environment:
+      TZ: UTC
+      F2B_LOG_TARGET: /data/db/fail2ban.log
+      F2B_LOG_LEVEL: INFO
+      F2B_DB_PURGE_AGE: 1d
+    # Token Telegram (tùy chọn): cùng tệp với GĐ4. Không có tệp thì Fail2ban vẫn chặn, chỉ không gửi tin.
+    env_file:
+      - path: ./docker/detect/.env.detect
+        required: false
+    volumes:
+      - ./docker/respond/fail2ban/jail.d:/data/jail.d:ro
+      - ./docker/respond/fail2ban/filter.d:/data/filter.d:ro
+      - ./docker/respond/fail2ban/action.d:/data/action.d:ro
+      - f2b_data:/data/db
+      - f2b_blocklist:/blocklist
+      # Nguồn log: chỉ đọc
+      - waf_logs:/var/log/modsecurity:ro
+      - logs:/var/log/itdesk:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'fail2ban-client ping | grep -q pong']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  waf:
+    volumes:
+      # Danh sách IP bị chặn (chỉ đọc) + include vào http{} + vòng lặp tự nạp lại khi danh sách đổi
+      - f2b_blocklist:/etc/nginx/blocklist:ro
+      - ./docker/respond/waf/fail2ban-blocklist.conf:/etc/nginx/conf.d/zz-fail2ban.conf:ro
+      - ./docker/respond/waf/97-fail2ban-reload.sh:/docker-entrypoint.d/97-fail2ban-reload.sh:ro
+
+volumes:
+  f2b_data:
+    name: itdesk_f2b_data
+  f2b_blocklist:
+    name: itdesk_waf_blocklist

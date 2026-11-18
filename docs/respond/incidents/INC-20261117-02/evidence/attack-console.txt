@@ -1,0 +1,17 @@
+Chạy container "máy kiểm thử" trong mạng itdesk_default (đích cố định http://waf:8080)...
+
+Máy kiểm thử (container) IP: 172.19.0.8  ->  đích: http://waf:8080
+Kịch bản: waf
+
+21:23:29  Yêu cầu tấn công 1: HTTP 403  403 Forbidden (trang của Nginx/WAF)
+21:23:30  Yêu cầu tấn công 2: HTTP 403  403 Forbidden (trang của Nginx/WAF)
+21:23:31  Yêu cầu tấn công 3: HTTP 403  403 Forbidden (trang của Nginx/WAF)
+21:23:32  Yêu cầu tấn công 4: HTTP 403  403 Forbidden (trang của Nginx/WAF)
+21:23:33  Yêu cầu tấn công 5: HTTP 403  403 Forbidden (trang của Nginx/WAF)
+21:23:34  Yêu cầu tấn công 6: HTTP 403  403 Forbidden (trang của Nginx/WAF)
+21:23:35  Yêu cầu tấn công 7: HTTP 403  403 Forbidden (trang của Nginx/WAF)
+
+Chờ 4 giây rồi thử yêu cầu HỢP LỆ từ cùng IP...
+21:23:40  GET /api/health lần 1: HTTP 403  => IP ĐÃ BỊ CHẶN
+21:23:41  GET /api/health lần 2: HTTP 403  => IP ĐÃ BỊ CHẶN
+21:23:42  GET /api/health lần 3: HTTP 403  => IP ĐÃ BỊ CHẶN

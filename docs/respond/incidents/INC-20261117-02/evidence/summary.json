@@ -1,0 +1,15 @@
+{
+  "id": "INC-20261117-02",
+  "ip": "172.19.0.8",
+  "window_minutes": 2,
+  "generated_at": "2026-11-17T14:23:49.798Z",
+  "waf_requests": 10,
+  "waf_blocked": 7,
+  "denied_by_blocklist": 3,
+  "login_failed": 0,
+  "accounts_locked": 0,
+  "fail2ban_bans": 1,
+  "first_event": "2026-11-17T14:23:29.000Z",
+  "banned_at": "2026-11-17T14:23:34.394Z",
+  "seconds_to_contain": "5.4"
+}

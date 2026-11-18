@@ -1,0 +1,10 @@
+{"time":"2026-11-17T14:16:38.000Z","ip":"172.19.0.8","method":"POST","uri":"/api/auth/login","status":401,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:40.000Z","ip":"172.19.0.8","method":"POST","uri":"/api/auth/login","status":401,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:42.000Z","ip":"172.19.0.8","method":"POST","uri":"/api/auth/login","status":401,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:45.000Z","ip":"172.19.0.8","method":"POST","uri":"/api/auth/login","status":401,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:47.000Z","ip":"172.19.0.8","method":"POST","uri":"/api/auth/login","status":401,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:49.000Z","ip":"172.19.0.8","method":"POST","uri":"/api/auth/login","status":403,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:51.000Z","ip":"172.19.0.8","method":"POST","uri":"/api/auth/login","status":403,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:57.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/health","status":403,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:58.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/health","status":403,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:16:59.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/health","status":403,"blocked_by_waf":false,"rules":[]}

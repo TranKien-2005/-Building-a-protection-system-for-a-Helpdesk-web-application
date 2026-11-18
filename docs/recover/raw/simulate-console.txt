@@ -1,0 +1,16 @@
+[21:21:16] Bản sao lưu gần nhất: 20261117T142000Z (21:20:00 17/11/2026 giờ VN)
+[21:21:16] Bước 1: tạo dữ liệu mới SAU bản sao lưu (ticket của employee1)
+   OK Tạo ticket mới: HTTP 201
+[21:21:17] Bước 2: ghi nhận số dòng ngay trước sự cố
+   OK Lưu /d/HELPDESK/helpdesk/backups/.incident.json
+[21:21:18] Bước 3: SỰ CỐ - phá hoại dữ liệu (lab)
+   OK Đã sửa mọi ticket, xóa bình luận, đính kèm và tệp tải lên
+[21:21:19] Hiện trạng sau sự cố:
+ tickets | ticket_bi_sua | comments | attachments 
+---------+---------------+----------+-------------
+      73 |            73 |        0 |           0
+(1 row)
+
+   Tệp trong uploads: 0
+
+Mở http://localhost:8080 (đăng nhập admin) để xem hậu quả. Khôi phục: bash docker/recover/restore.sh

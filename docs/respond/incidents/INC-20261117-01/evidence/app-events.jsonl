@@ -1,0 +1,12 @@
+{"time":"2026-11-17T14:16:38.610Z","event":"login_failed","ip":"172.19.0.8","user_id":8,"entity_id":8,"reason":"bad_password","attempts":1}
+{"time":"2026-11-17T14:16:38.617Z","event":"http_request","ip":"172.19.0.8","user_id":null,"entity_id":null,"path":"/api/auth/login"}
+{"time":"2026-11-17T14:16:40.925Z","event":"login_failed","ip":"172.19.0.8","user_id":8,"entity_id":8,"reason":"bad_password","attempts":2}
+{"time":"2026-11-17T14:16:40.927Z","event":"http_request","ip":"172.19.0.8","user_id":null,"entity_id":null,"path":"/api/auth/login"}
+{"time":"2026-11-17T14:16:43.204Z","event":"login_failed","ip":"172.19.0.8","user_id":8,"entity_id":8,"reason":"bad_password","attempts":3}
+{"time":"2026-11-17T14:16:43.210Z","event":"http_request","ip":"172.19.0.8","user_id":null,"entity_id":null,"path":"/api/auth/login"}
+{"time":"2026-11-17T14:16:45.416Z","event":"login_failed","ip":"172.19.0.8","user_id":8,"entity_id":8,"reason":"bad_password","attempts":4}
+{"time":"2026-11-17T14:16:45.418Z","event":"http_request","ip":"172.19.0.8","user_id":null,"entity_id":null,"path":"/api/auth/login"}
+{"time":"2026-11-17T14:16:47.620Z","event":"login_failed","ip":"172.19.0.8","user_id":8,"entity_id":8,"reason":"bad_password","attempts":5}
+{"time":"2026-11-17T14:16:47.622Z","event":"account_locked","ip":"172.19.0.8","user_id":8,"entity_id":8}
+{"time":"2026-11-17T14:16:47.624Z","event":"http_request","ip":"172.19.0.8","user_id":null,"entity_id":null,"path":"/api/auth/login"}
+{"time":"2026-11-17T14:17:29.984Z","event":"user_unlocked","ip":"172.19.0.1","user_id":1,"entity_id":8}

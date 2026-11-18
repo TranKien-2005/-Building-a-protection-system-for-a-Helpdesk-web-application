@@ -1,0 +1,17 @@
+Chạy container "máy kiểm thử" trong mạng itdesk_default (đích cố định http://waf:8080)...
+
+Máy kiểm thử (container) IP: 172.19.0.8  ->  đích: http://waf:8080
+Kịch bản: login
+
+21:16:38  Đăng nhập sai lần 1: HTTP 401  Email hoặc mật khẩu không đúng.
+21:16:40  Đăng nhập sai lần 2: HTTP 401  Email hoặc mật khẩu không đúng.
+21:16:43  Đăng nhập sai lần 3: HTTP 401  Email hoặc mật khẩu không đúng.
+21:16:45  Đăng nhập sai lần 4: HTTP 401  Email hoặc mật khẩu không đúng.
+21:16:47  Đăng nhập sai lần 5: HTTP 401  Email hoặc mật khẩu không đúng.
+21:16:49  Đăng nhập sai lần 6: HTTP 403  => IP ĐÃ BỊ CHẶN (Fail2ban)
+21:16:51  Đăng nhập sai lần 7: HTTP 403  => IP ĐÃ BỊ CHẶN (Fail2ban)
+
+Chờ 4 giây rồi thử yêu cầu HỢP LỆ từ cùng IP...
+21:16:57  GET /api/health lần 1: HTTP 403  => IP ĐÃ BỊ CHẶN
+21:16:58  GET /api/health lần 2: HTTP 403  => IP ĐÃ BỊ CHẶN
+21:16:59  GET /api/health lần 3: HTTP 403  => IP ĐÃ BỊ CHẶN

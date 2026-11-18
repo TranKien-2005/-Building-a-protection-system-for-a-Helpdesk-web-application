@@ -1,0 +1,7 @@
+created_at,action,actor,entity_type,entity_id,ip,metadata
+2026-11-17 14:16:38.611103+00,login_failed,employee4@itdesk.local,user,8,172.19.0.8,"{""reason"": ""bad_password"", ""attempts"": 1}"
+2026-11-17 14:16:40.925767+00,login_failed,employee4@itdesk.local,user,8,172.19.0.8,"{""reason"": ""bad_password"", ""attempts"": 2}"
+2026-11-17 14:16:43.204959+00,login_failed,employee4@itdesk.local,user,8,172.19.0.8,"{""reason"": ""bad_password"", ""attempts"": 3}"
+2026-11-17 14:16:45.416818+00,login_failed,employee4@itdesk.local,user,8,172.19.0.8,"{""reason"": ""bad_password"", ""attempts"": 4}"
+2026-11-17 14:16:47.62106+00,login_failed,employee4@itdesk.local,user,8,172.19.0.8,"{""reason"": ""bad_password"", ""attempts"": 5}"
+2026-11-17 14:16:47.62255+00,account_locked,employee4@itdesk.local,user,8,172.19.0.8,"{""level"": ""warning"", ""minutes"": 15}"

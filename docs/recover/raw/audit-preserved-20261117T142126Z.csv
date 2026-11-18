@@ -1,0 +1,2 @@
+5,login_success,user,5,172.19.0.1,curl/8.15.0,{},2026-11-17 14:21:17.447902+00
+5,ticket_created,ticket,2fa61da3-841c-48e4-8b4f-d3e479d67920,172.19.0.1,curl/8.15.0,"{""priority"": ""medium"", ""confidential"": false}",2026-11-17 14:21:17.784827+00

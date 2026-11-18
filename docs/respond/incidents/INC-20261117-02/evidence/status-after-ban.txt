@@ -1,0 +1,9 @@
+Trạng thái ứng phó lúc 21:23:44 17/11/2026 (giờ VN)
+
+[itdesk-waf]  đang khớp: 1 | tổng khớp: 7 | đang chặn: 1 | tổng đã chặn: 1
+   IP bị chặn: 172.19.0.8
+[itdesk-login]  đang khớp: 0 | tổng khớp: 0 | đang chặn: 0 | tổng đã chặn: 0
+   IP bị chặn: (không có)
+
+Danh sách deny trong WAF (/etc/nginx/blocklist):
+deny 172.19.0.8; # itdesk-waf 5 lan vi pham

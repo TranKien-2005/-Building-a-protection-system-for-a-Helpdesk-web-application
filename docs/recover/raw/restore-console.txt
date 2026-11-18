@@ -1,0 +1,36 @@
+[21:21:25] BẮT ĐẦU KHÔI PHỤC từ bản sao lưu 20261117T142000Z (tạo lúc 21:20:00 17/11/2026 giờ VN)
+[21:21:26] 1. Kiểm tra SHA-256 các tệp sao lưu
+db.dump: OK
+uploads.tgz: OK
+counts.txt: OK
+uploads.sha256: OK
+   OK SHA256SUMS khớp
+[21:21:26] 2. Giữ lại audit_logs phát sinh sau bản sao lưu (bằng chứng sự cố)
+   OK 2 dòng -> docs/recover/raw/audit-preserved-20261117T142126Z.csv
+[21:21:27] 3. Dừng api (người dùng thấy lỗi 502 trong lúc bảo trì)
+   OK api đã dừng
+[21:21:27] 4. pg_restore --clean (một giao dịch: lỗi thì không thay đổi gì)
+   OK CSDL đã khôi phục (0.7 s)
+[21:21:28] 5. Khôi phục volume uploads
+   OK uploads đã khôi phục
+[21:21:29] 6. Kiểm tra toàn vẹn sau khôi phục
+   OK Số dòng 9 bảng khớp đúng với bản sao lưu
+   OK SHA-256 của 18 tệp đính kèm khớp
+   OK Mọi bản ghi attachments đều có tệp tương ứng
+   OK Không còn ticket bị sửa trái phép
+[21:21:31] 7. Nạp lại 2 dòng audit_logs đã giữ + ghi sự kiện data_restored
+   OK Xong
+[21:21:31] 8. Khởi động api và chờ sẵn sàng
+   OK /api/health = 200
+[21:21:38] 9. Kiểm thử chức năng: đăng nhập admin, đọc danh sách ticket
+   OK Đăng nhập 200, GET /api/tickets 200
+
+[21:21:40] KẾT QUẢ
+   - Bản sao lưu dùng: 20261117T142000Z (21:20:00 17/11/2026)
+   - RTO đo được (bắt đầu -> chạy lại + kiểm tra): 14.3 giây
+   - Thời gian api ngừng phục vụ: 12.6 giây
+   - Từ lúc sự cố đến khi phục hồi: 21.9 giây
+   - RPO (sự cố - bản sao lưu cuối): 77.9 giây
+   - Dữ liệu mất (phát sinh sau bản sao lưu): {"tickets":1}
+   - Toàn vẹn: ĐẠT
+   - Kết quả lưu: docs/recover/raw/restore-20261117T142140Z.json

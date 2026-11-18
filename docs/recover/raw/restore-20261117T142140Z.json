@@ -1,0 +1,1 @@
+{"backup":"20261117T142000Z","backup_created":"2026-11-17T14:20:00Z","incident_at":"2026-11-17T14:21:17Z","restore_started":"2026-11-17T14:21:25Z","restore_finished":"2026-11-17T14:21:39Z","rto_restore_s":14.3,"downtime_api_s":12.6,"since_incident_s":"21.9","rpo_s":"77.9","integrity_ok":true,"preserved_audit_rows":2,"rows_lost_after_backup":{"tickets":1}}

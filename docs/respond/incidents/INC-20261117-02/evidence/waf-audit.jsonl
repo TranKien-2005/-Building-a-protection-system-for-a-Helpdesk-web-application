@@ -1,0 +1,10 @@
+{"time":"2026-11-17T14:23:29.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/tickets?q=%27%20OR%201%3D1--","status":403,"blocked_by_waf":true,"rules":["942100"]}
+{"time":"2026-11-17T14:23:30.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/tickets?q=1%20UNION%20SELECT%20password_hash%20FROM%20users","status":403,"blocked_by_waf":true,"rules":["942100","942190","942270","942360"]}
+{"time":"2026-11-17T14:23:31.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/tickets?q=%3Cscript%3Ealert(1)%3C%2Fscript%3E","status":403,"blocked_by_waf":true,"rules":["941100","941110","941160","941390"]}
+{"time":"2026-11-17T14:23:32.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/tickets?q=..%2F..%2Fetc%2Fpasswd","status":403,"blocked_by_waf":true,"rules":["930100","930110","930120","932160"]}
+{"time":"2026-11-17T14:23:33.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/tickets?q=admin%27--","status":403,"blocked_by_waf":true,"rules":["942100"]}
+{"time":"2026-11-17T14:23:34.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/tickets?q=1%3BDROP%20TABLE%20tickets","status":403,"blocked_by_waf":true,"rules":["942100","942350","942360"]}
+{"time":"2026-11-17T14:23:35.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/tickets?q=%3Cimg%20src%3Dx%20onerror%3Dalert(1)%3E","status":403,"blocked_by_waf":true,"rules":["941100","941120","941160","941390"]}
+{"time":"2026-11-17T14:23:40.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/health","status":403,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:23:41.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/health","status":403,"blocked_by_waf":false,"rules":[]}
+{"time":"2026-11-17T14:23:42.000Z","ip":"172.19.0.8","method":"GET","uri":"/api/health","status":403,"blocked_by_waf":false,"rules":[]}

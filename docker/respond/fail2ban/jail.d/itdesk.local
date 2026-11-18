@@ -1,0 +1,28 @@
+# GĐ5 - RESPOND: các "jail" Fail2ban của ITDesk (lab). NIST CSF 1.1: RS.MI-1 (ngăn chặn), RS.MI-2 (giảm thiểu), RS.CO-2.
+# Ngưỡng khớp với quy tắc phát hiện của GĐ4 (R1, R2) để cảnh báo và chặn đi cùng nhau.
+# Đổi ngưỡng: sửa tệp này rồi `docker restart itdesk-fail2ban-1`.
+[DEFAULT]
+# Không chặn chính container/loopback. KHÔNG bỏ qua IP cổng Docker (172.x.0.1 = máy host): thử sai từ trình duyệt
+# của máy host cũng bị chặn; gỡ bằng: node docker/respond/respond.mjs unban <ip>
+ignoreip = 127.0.0.1/8 ::1
+backend  = polling
+bantime  = 600
+banaction = itdesk-nginx-deny
+action   = itdesk-nginx-deny[name=%(__name__)s]
+           itdesk-telegram[name=%(__name__)s, bantime=%(bantime)s]
+
+# R1 -> chặn: >= 5 yêu cầu bị WAF chặn trong 60 giây từ cùng IP
+[itdesk-waf]
+enabled  = true
+filter   = itdesk-waf
+logpath  = /var/log/modsecurity/audit/audit.json
+maxretry = 5
+findtime = 60
+
+# R2 -> chặn: >= 5 lần đăng nhập sai trong 300 giây từ cùng IP
+[itdesk-login]
+enabled  = true
+filter   = itdesk-login
+logpath  = /var/log/itdesk/app.log
+maxretry = 5
+findtime = 300

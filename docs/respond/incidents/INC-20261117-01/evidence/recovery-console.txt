@@ -1,0 +1,3 @@
+Kích hoạt lại employee4@itdesk.local: HTTP 200; mở khóa: HTTP 200. Nên yêu cầu người dùng đổi mật khẩu.
+Gỡ chặn 172.19.0.8 khỏi itdesk-login
+WAF tự nạp lại danh sách trong khoảng 1-2 giây.

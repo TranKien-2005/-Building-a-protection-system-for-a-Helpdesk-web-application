@@ -1,0 +1,42 @@
+# GĐ6 - RECOVER: sao lưu tự động theo lịch (PR.IP-4, RC.RP-1). Thêm vào bất kỳ cấu hình nào, ví dụ:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.waf.yml -f docker-compose.respond.yml \
+#     -f docker-compose.recover.yml --env-file backend/.env.hardened up -d
+#
+# Container `backup` chạy cron: pg_dump (vai trò itdesk_backup CHỈ ĐỌC) + nén thư mục uploads (gắn chỉ đọc)
+# -> ./backups/<thời điểm UTC>/ gồm db.dump, uploads.tgz, counts.txt, uploads.sha256, SHA256SUMS, manifest.json.
+# Khôi phục: bash docker/recover/restore.sh (chạy trên máy host). Hướng dẫn: docs/recover/README.md
+name: itdesk
+
+services:
+  backup:
+    # Cùng phiên bản lớn với db (postgres:16) để pg_dump tương thích; bản Alpine có sẵn crond (busybox)
+    image: postgres:16-alpine
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_healthy
+    entrypoint: ['sh', '/scripts/entrypoint.sh']
+    environment:
+      TZ: UTC
+      PGHOST: db
+      PGPORT: '5432'
+      PGDATABASE: ${POSTGRES_DB:-itdesk}
+      PGUSER: ${BACKUP_DB_USER:-itdesk_backup}
+      PGPASSWORD: ${BACKUP_DB_PASSWORD:?Thiếu BACKUP_DB_PASSWORD (xem backend/.env.example)}
+      # Lịch sao lưu (cú pháp cron). Mặc định 5 phút/lần cho lab => RPO tối đa khoảng 5 phút.
+      BACKUP_CRON: ${BACKUP_CRON:-*/5 * * * *}
+      # Số bản sao lưu giữ lại (cũ hơn thì xóa)
+      BACKUP_KEEP: ${BACKUP_KEEP:-12}
+    volumes:
+      - ./docker/recover:/scripts:ro
+      - ./backups:/backups
+      - uploads:/data/uploads:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pgrep crond >/dev/null && ls /backups/2*/manifest.json >/dev/null 2>&1']
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
